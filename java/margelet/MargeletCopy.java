@@ -262,6 +262,49 @@ public class MargeletCopy {
         return out.toString();
     }
 
+    private static final String[] MARKDOWN_KEYS = {
+            "bold", "italic", "underline", "strike", "code", "code",
+            "quote", "quote_collapsed", "spoiler"
+    };
+
+    /** Entity identifiers shared with the Android JNI adapter. */
+    private static int styleOf(TLRPC.MessageEntity entity) {
+        if (entity instanceof TLRPC.TL_messageEntityBold) return 0;
+        if (entity instanceof TLRPC.TL_messageEntityItalic) return 1;
+        if (entity instanceof TLRPC.TL_messageEntityUnderline) return 2;
+        if (entity instanceof TLRPC.TL_messageEntityStrike) return 3;
+        if (entity instanceof TLRPC.TL_messageEntityCode) return 4;
+        if (entity instanceof TLRPC.TL_messageEntityPre) return 5;
+        if (entity instanceof TLRPC.TL_messageEntityBlockquote) {
+            return ((TLRPC.TL_messageEntityBlockquote) entity).collapsed ? 7 : 6;
+        }
+        if (entity instanceof TLRPC.TL_messageEntitySpoiler) return 8;
+        if (entity instanceof TLRPC.TL_messageEntityTextUrl) return 9;
+        return -1;
+    }
+
+    private static String[] renderClipboard(CharSequence text, ArrayList<TLRPC.MessageEntity> entities) {
+        final int count = entities == null ? 0 : entities.size();
+        final int[] spans = new int[count * 3];
+        final String[] links = new String[count];
+        for (int i = 0; i < count; i++) {
+            TLRPC.MessageEntity entity = entities.get(i);
+            final int style = styleOf(entity);
+            spans[i * 3] = style;
+            if (style < 0) continue;
+            spans[i * 3 + 1] = entity.offset;
+            spans[i * 3 + 2] = entity.length;
+            if (style == 9) links[i] = ((TLRPC.TL_messageEntityTextUrl) entity).url;
+        }
+        int enabledStyles = 0;
+        for (int i = 0; i < MARKDOWN_KEYS.length; i++) {
+            if (MargeletConfig.markdownEnabled(MARKDOWN_KEYS[i])) {
+                enabledStyles |= 1 << i;
+            }
+        }
+        return MargeletRust.clipboard(text.toString(), spans, links, enabledStyles);
+    }
+
     /** Кладёт сообщение в буфер вместе с оформлением. */
     public static void copy(MessageObject message) {
         if (message == null || message.messageOwner == null) {
@@ -275,8 +318,9 @@ public class MargeletCopy {
         // значками: её телеграм разбирает обратно сам, и вставленное снова
         // становится жирным, а не остаётся звёздочками. Владелец на это и
         // жаловался — HTML понимают далеко не везде.
-        final CharSequence asText = markdown(plain, message.messageOwner.entities);
-        final String asHtml = html(plain, message.messageOwner.entities);
+        final String[] rendered = renderClipboard(plain, message.messageOwner.entities);
+        final CharSequence asText = rendered != null ? rendered[0] : markdown(plain, message.messageOwner.entities);
+        final String asHtml = rendered != null ? rendered[1] : html(plain, message.messageOwner.entities);
         if (TextUtils.isEmpty(asHtml)) {
             AndroidUtilities.addToClipboard(asText);
         } else {

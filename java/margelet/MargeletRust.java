@@ -123,6 +123,17 @@ public final class MargeletRust {
         }
     }
 
+    static String[] clipboard(String text, int[] spans, String[] links, int enabledStyles) {
+        if (LOADED) {
+            try {
+                return clipboardNative(text, spans, links, enabledStyles);
+            } catch (UnsatisfiedLinkError ignored) {
+            }
+        }
+        return null;
+    }
+
+    private static native String[] clipboardNative(String text, int[] spans, String[] links, int enabledStyles);
     private static native String[] routeNative(String url);
     private static native int startLoginNative(int previous);
     private static native int finishLoginNative(int state, int attempt);

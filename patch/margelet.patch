@@ -4798,10 +4798,10 @@ index 0000000000000000000000000000000000000000..4ebf12371fc1664462d58fe003eb7fb3
 +}
 diff --git a/TMessagesProj/src/main/java/org/telegram/margelet/MargeletCopy.java b/TMessagesProj/src/main/java/org/telegram/margelet/MargeletCopy.java
 new file mode 100644
-index 00000000..49188575
+index 0000000000000000000000000000000000000000..33a2f1de3a66e0e5bd5b51de1027e80a33c23241
 --- /dev/null
 +++ b/TMessagesProj/src/main/java/org/telegram/margelet/MargeletCopy.java
-@@ -0,0 +1,288 @@
+@@ -0,0 +1,332 @@
 +package org.telegram.margelet;
 +
 +import android.text.TextUtils;
@@ -5066,6 +5066,49 @@ index 00000000..49188575
 +        return out.toString();
 +    }
 +
++    private static final String[] MARKDOWN_KEYS = {
++            "bold", "italic", "underline", "strike", "code", "code",
++            "quote", "quote_collapsed", "spoiler"
++    };
++
++    /** Entity identifiers shared with the Android JNI adapter. */
++    private static int styleOf(TLRPC.MessageEntity entity) {
++        if (entity instanceof TLRPC.TL_messageEntityBold) return 0;
++        if (entity instanceof TLRPC.TL_messageEntityItalic) return 1;
++        if (entity instanceof TLRPC.TL_messageEntityUnderline) return 2;
++        if (entity instanceof TLRPC.TL_messageEntityStrike) return 3;
++        if (entity instanceof TLRPC.TL_messageEntityCode) return 4;
++        if (entity instanceof TLRPC.TL_messageEntityPre) return 5;
++        if (entity instanceof TLRPC.TL_messageEntityBlockquote) {
++            return ((TLRPC.TL_messageEntityBlockquote) entity).collapsed ? 7 : 6;
++        }
++        if (entity instanceof TLRPC.TL_messageEntitySpoiler) return 8;
++        if (entity instanceof TLRPC.TL_messageEntityTextUrl) return 9;
++        return -1;
++    }
++
++    private static String[] renderClipboard(CharSequence text, ArrayList<TLRPC.MessageEntity> entities) {
++        final int count = entities == null ? 0 : entities.size();
++        final int[] spans = new int[count * 3];
++        final String[] links = new String[count];
++        for (int i = 0; i < count; i++) {
++            TLRPC.MessageEntity entity = entities.get(i);
++            final int style = styleOf(entity);
++            spans[i * 3] = style;
++            if (style < 0) continue;
++            spans[i * 3 + 1] = entity.offset;
++            spans[i * 3 + 2] = entity.length;
++            if (style == 9) links[i] = ((TLRPC.TL_messageEntityTextUrl) entity).url;
++        }
++        int enabledStyles = 0;
++        for (int i = 0; i < MARKDOWN_KEYS.length; i++) {
++            if (MargeletConfig.markdownEnabled(MARKDOWN_KEYS[i])) {
++                enabledStyles |= 1 << i;
++            }
++        }
++        return MargeletRust.clipboard(text.toString(), spans, links, enabledStyles);
++    }
++
 +    /** Кладёт сообщение в буфер вместе с оформлением. */
 +    public static void copy(MessageObject message) {
 +        if (message == null || message.messageOwner == null) {
@@ -5079,8 +5122,9 @@ index 00000000..49188575
 +        // значками: её телеграм разбирает обратно сам, и вставленное снова
 +        // становится жирным, а не остаётся звёздочками. Владелец на это и
 +        // жаловался — HTML понимают далеко не везде.
-+        final CharSequence asText = markdown(plain, message.messageOwner.entities);
-+        final String asHtml = html(plain, message.messageOwner.entities);
++        final String[] rendered = renderClipboard(plain, message.messageOwner.entities);
++        final CharSequence asText = rendered != null ? rendered[0] : markdown(plain, message.messageOwner.entities);
++        final String asHtml = rendered != null ? rendered[1] : html(plain, message.messageOwner.entities);
 +        if (TextUtils.isEmpty(asHtml)) {
 +            AndroidUtilities.addToClipboard(asText);
 +        } else {
@@ -12559,10 +12603,10 @@ index 00000000..c1817153
 +}
 diff --git a/TMessagesProj/src/main/java/org/telegram/margelet/MargeletRust.java b/TMessagesProj/src/main/java/org/telegram/margelet/MargeletRust.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..75cb089838cba2f0fcd591730329233bdb7865b7
+index 0000000000000000000000000000000000000000..2da325afe8e6d7692efa491d647b7e6eacde3c2e
 --- /dev/null
 +++ b/TMessagesProj/src/main/java/org/telegram/margelet/MargeletRust.java
-@@ -0,0 +1,133 @@
+@@ -0,0 +1,144 @@
 +package org.telegram.margelet;
 +
 +import androidx.annotation.Keep;
@@ -12688,6 +12732,17 @@ index 0000000000000000000000000000000000000000..75cb089838cba2f0fcd591730329233b
 +        }
 +    }
 +
++    static String[] clipboard(String text, int[] spans, String[] links, int enabledStyles) {
++        if (LOADED) {
++            try {
++                return clipboardNative(text, spans, links, enabledStyles);
++            } catch (UnsatisfiedLinkError ignored) {
++            }
++        }
++        return null;
++    }
++
++    private static native String[] clipboardNative(String text, int[] spans, String[] links, int enabledStyles);
 +    private static native String[] routeNative(String url);
 +    private static native int startLoginNative(int previous);
 +    private static native int finishLoginNative(int state, int attempt);

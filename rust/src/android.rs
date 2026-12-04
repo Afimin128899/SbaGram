@@ -106,3 +106,84 @@ pub extern "system" fn Java_org_telegram_margelet_MargeletRust_routeNative(
     }
     array.into_raw()
 }
+
+#[no_mangle]
+pub extern "system" fn Java_org_telegram_margelet_MargeletRust_clipboardNative(
+    mut env: JNIEnv<'_>,
+    _class: JClass<'_>,
+    text: JString<'_>,
+    spans: jni::objects::JIntArray<'_>,
+    links: jni::objects::JObjectArray<'_>,
+    enabled: jint,
+) -> jni::sys::jobjectArray {
+    clipboard(&mut env, text, spans, links, enabled)
+        .map_or(null_mut(), jni::objects::JObjectArray::into_raw)
+}
+
+fn clipboard<'local>(
+    env: &mut JNIEnv<'local>,
+    text: JString<'_>,
+    spans: jni::objects::JIntArray<'_>,
+    links: jni::objects::JObjectArray<'_>,
+    enabled: jint,
+) -> Option<jni::objects::JObjectArray<'local>> {
+    use crate::rich_text::{self, Entity, Style};
+    let text: String = env.get_string(&text).ok()?.into();
+    let mut spans_data = vec![0; env.get_array_length(&spans).ok()? as usize];
+    let count = env.get_array_length(&links).ok()? as usize;
+    if spans_data.len() != count.checked_mul(3)? {
+        return None;
+    }
+    env.get_int_array_region(&spans, 0, &mut spans_data).ok()?;
+    let mut urls = vec![String::new(); count];
+    for (i, span) in spans_data.chunks_exact(3).enumerate() {
+        if span[0] == 9 {
+            let url = env.get_object_array_element(&links, i as jint).ok()?;
+            if !url.is_null() {
+                let url = env.auto_local(JString::from(url));
+                urls[i] = env.get_string(&url).ok()?.into();
+            }
+        }
+    }
+    let entities: Vec<_> = spans_data.chunks_exact(3).zip(&urls).filter_map(|(span, url)| {
+        let style = match span[0] {
+            0 => Style::Bold,
+            1 => Style::Italic,
+            2 => Style::Underline,
+            3 => Style::Strike,
+            4 => Style::Code,
+            5 => Style::Preformatted,
+            6 => Style::Blockquote,
+            7 => Style::CollapsedBlockquote,
+            8 => Style::Spoiler,
+            9 => Style::Link(url),
+            _ => return None,
+        };
+        Some(Entity {
+            offset: usize::try_from(span[1]).ok()?,
+            length: usize::try_from(span[2]).ok()?,
+            style,
+        })
+    }).collect();
+    let markdown = rich_text::markdown(&text, &entities, |key| {
+        let bits = match key {
+            "bold" => 1 << 0,
+            "italic" => 1 << 1,
+            "underline" => 1 << 2,
+            "strike" => 1 << 3,
+            "code" => (1 << 4) | (1 << 5),
+            "quote" => 1 << 6,
+            "quote_collapsed" => 1 << 7,
+            "spoiler" => 1 << 8,
+            _ => 0,
+        };
+        enabled & bits != 0
+    });
+    let html = rich_text::html(&text, &entities);
+    let array = env.new_object_array(2, "java/lang/String", jni::objects::JObject::null()).ok()?;
+    let markdown = env.new_string(markdown).ok()?;
+    let html = env.new_string(html).ok()?;
+    env.set_object_array_element(&array, 0, markdown).ok()?;
+    env.set_object_array_element(&array, 1, html).ok()?;
+    Some(array)
+}
