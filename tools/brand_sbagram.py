@@ -32,3 +32,12 @@ for manifest in (checkout / "TMessagesProj_AppStandalone/src").rglob("AndroidMan
 drawable = res / "drawable-nodpi"
 drawable.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(root / "assets/sbagram-icon.png", drawable / "sbagram_launcher.png")
+
+update = checkout / "TMessagesProj/src/main/java/org/telegram/margelet/MargeletUpdate.java"
+original = update.read_text()
+old_endpoint = 'private static final String FILE = "version.json";'
+new_endpoint = ('private static final String FILE = '
+                '"https://raw.githubusercontent.com/Afimin128899/SbaGram/main/version.json";')
+if original.count(old_endpoint) != 1:
+    raise ValueError(f"Expected the upstream update endpoint in {update}")
+update.write_text(original.replace(old_endpoint, new_endpoint))
