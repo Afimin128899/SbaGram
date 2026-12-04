@@ -11058,10 +11058,10 @@ index 00000000..185f8c61
 +}
 diff --git a/TMessagesProj/src/main/java/org/telegram/margelet/MargeletScheme.java b/TMessagesProj/src/main/java/org/telegram/margelet/MargeletScheme.java
 new file mode 100644
-index 00000000..de1f7817
+index 0000000000000000000000000000000000000000..32c8d22efab6c2540bca782843d1435cf298edf1
 --- /dev/null
 +++ b/TMessagesProj/src/main/java/org/telegram/margelet/MargeletScheme.java
-@@ -0,0 +1,354 @@
+@@ -0,0 +1,355 @@
 +package org.telegram.margelet;
 +
 +import android.net.Uri;
@@ -11213,10 +11213,12 @@ index 00000000..de1f7817
 +        if (!is(url)) {
 +            return false;
 +        }
-+        final String name = nameOf(url);
-+        final String arg = argOf(url);
++        final String[] route = MargeletRust.route(url);
++        final String name = route != null ? route[0] : nameOf(url);
++        final String arg = route != null ? route[1] : argOf(url);
++        final String external = route != null ? route[2] : outsideOf(name);
 +        // На главный поток: отсюда открываются экраны, а их заводит только он.
-+        AndroidUtilities.runOnUIThread(() -> show(name, arg));
++        AndroidUtilities.runOnUIThread(() -> show(name, arg, external));
 +        return true;
 +    }
 +
@@ -11224,15 +11226,14 @@ index 00000000..de1f7817
 +        return is(uri) && open(uri.toString());
 +    }
 +
-+    private static void show(String name, String arg) {
++    private static void show(String name, String arg, String outside) {
 +        final BaseFragment from = LaunchActivity.getLastFragment();
 +        if (from == null) {
 +            // Показывать некуда: приложение свёрнуто или ещё не поднялось.
 +            return;
 +        }
 +        try {
-+            final String outside = outsideOf(name);
-+            if (outside != null) {
++            if (outside != null && !outside.isEmpty()) {
 +                Browser.openUrl(from.getContext(), outside);
 +                return;
 +            }
@@ -12558,10 +12559,10 @@ index 00000000..c1817153
 +}
 diff --git a/TMessagesProj/src/main/java/org/telegram/margelet/MargeletRust.java b/TMessagesProj/src/main/java/org/telegram/margelet/MargeletRust.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..924ab583a4ecbe2c4d73a3e3601e47ceb1273769
+index 0000000000000000000000000000000000000000..75cb089838cba2f0fcd591730329233bdb7865b7
 --- /dev/null
 +++ b/TMessagesProj/src/main/java/org/telegram/margelet/MargeletRust.java
-@@ -0,0 +1,70 @@
+@@ -0,0 +1,133 @@
 +package org.telegram.margelet;
 +
 +import androidx.annotation.Keep;
@@ -12628,6 +12629,69 @@ index 0000000000000000000000000000000000000000..924ab583a4ecbe2c4d73a3e3601e47ce
 +        return lines <= 0 ? Integer.MAX_VALUE : lines;
 +    }
 +
++    static String[] route(String url) {
++        if (LOADED) {
++            try {
++                return routeNative(url);
++            } catch (UnsatisfiedLinkError ignored) {
++            }
++        }
++        return null;
++    }
++
++    /** One instance per phone input view. Calls are serialized on the UI thread. */
++    public static final class LoginAttempt {
++        private int state;
++
++        public int start() {
++            if (LOADED) {
++                try {
++                    return state = startLoginNative(state);
++                } catch (UnsatisfiedLinkError ignored) {
++                }
++            }
++            return state = (state + 1) | Integer.MIN_VALUE;
++        }
++
++        public boolean finish(int attempt) {
++            int finished = state;
++            if (LOADED) {
++                try {
++                    finished = finishLoginNative(state, attempt);
++                    return commit(finished);
++                } catch (UnsatisfiedLinkError ignored) {
++                }
++            }
++            return commit(state == attempt && state < 0 ? state & Integer.MAX_VALUE : state);
++        }
++
++        private boolean commit(int finished) {
++            if (finished == state) {
++                return false;
++            }
++            state = finished;
++            return true;
++        }
++
++        public void cancel() {
++            finish(state);
++        }
++
++        public long timeoutMillis() {
++            if (LOADED) {
++                try {
++                    return loginTimeoutNative();
++                } catch (UnsatisfiedLinkError ignored) {
++                }
++            }
++            return 30_000;
++        }
++    }
++
++    private static native String[] routeNative(String url);
++    private static native int startLoginNative(int previous);
++    private static native int finishLoginNative(int state, int attempt);
++    private static native int loginTimeoutNative();
 +    private static native String maskNative(String value);
 +    private static native String pluginNameNative(String filename);
 +    private static native int lineLimitNative(int lines);
@@ -68962,37 +69026,36 @@ index 4a5efa19..b6cd53df 100644
  RELEASE_KEY_PASSWORD=android
  RELEASE_KEY_ALIAS=androidkey
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
-index de2413c..ac50d2d 100644
+index de2413c..fe39cc9 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
 @@ -2835,6 +2835,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
  
          @Override
          public void onCancelPressed() {
-+            phoneRequestGeneration++;
++            phoneLoginAttempt.cancel();
              nextPressed = false;
          }
  
-@@ -3179,7 +3180,12 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
+@@ -3179,7 +3180,11 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
              phoneInputData.phoneNumber = "+" + codeField.getText() + " " + phoneField.getText();
              phoneInputData.country = currentCountry;
              phoneInputData.patterns = phoneFormatMap.get(codeField.getText().toString());
-+            final int generation = ++phoneRequestGeneration;
++            final int attempt = phoneLoginAttempt.start();
              int reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-+                if (generation != phoneRequestGeneration) {
++                if (!phoneLoginAttempt.finish(attempt)) {
 +                    return;
 +                }
-+                phoneRequestGeneration++;
                  nextPressed = false;
                  if (error == null) {
                      if (response instanceof TLRPC.TL_auth_sentCodeSuccess) {
-@@ -3245,8 +3251,23 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
+@@ -3245,8 +3250,24 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                  }
              }), ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagWithoutLogin | ConnectionsManager.RequestFlagTryDifferentDc | ConnectionsManager.RequestFlagEnableUnauthorized);
              needShowProgress(reqId);
 +            if (activityMode == MODE_LOGIN) {
 +                AndroidUtilities.runOnUIThread(() -> {
-+                    if (generation != phoneRequestGeneration || progressRequestId != reqId) {
++                    if (progressRequestId != reqId || !phoneLoginAttempt.finish(attempt)) {
 +                        return;
 +                    }
 +                    onCancelPressed();
@@ -69001,11 +69064,12 @@ index de2413c..ac50d2d 100644
 +                        needShowAlert(getString(R.string.RestorePasswordNoEmailTitle),
 +                                getString(R.string.MargyOnlineErrorNetwork));
 +                    }
-+                }, 30_000);
++                }, phoneLoginAttempt.timeoutMillis());
 +            }
          }
  
-+        private int phoneRequestGeneration;
++        private final org.telegram.margelet.MargeletRust.LoginAttempt phoneLoginAttempt =
++                new org.telegram.margelet.MargeletRust.LoginAttempt();
 +
          private boolean numberFilled;
          public void fillNumber() {

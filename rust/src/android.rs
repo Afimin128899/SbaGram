@@ -41,3 +41,68 @@ pub extern "system" fn Java_org_telegram_margelet_MargeletRust_lineLimitNative(
         .line_limit()
         .unwrap_or(jint::MAX)
 }
+
+#[no_mangle]
+pub extern "system" fn Java_org_telegram_margelet_MargeletRust_startLoginNative(
+    _env: JNIEnv<'_>,
+    _class: JClass<'_>,
+    previous: jint,
+) -> jint {
+    crate::login::start(previous as u32) as jint
+}
+
+#[no_mangle]
+pub extern "system" fn Java_org_telegram_margelet_MargeletRust_finishLoginNative(
+    _env: JNIEnv<'_>,
+    _class: JClass<'_>,
+    state: jint,
+    attempt: jint,
+) -> jint {
+    crate::login::finish(state as u32, attempt as u32).map_or(state, |finished| finished as jint)
+}
+
+#[no_mangle]
+pub extern "system" fn Java_org_telegram_margelet_MargeletRust_loginTimeoutNative(
+    _env: JNIEnv<'_>,
+    _class: JClass<'_>,
+) -> jint {
+    crate::login::CODE_REQUEST_TIMEOUT_MS as jint
+}
+
+#[no_mangle]
+pub extern "system" fn Java_org_telegram_margelet_MargeletRust_routeNative(
+    mut env: JNIEnv<'_>,
+    _class: JClass<'_>,
+    url: JString<'_>,
+) -> jni::sys::jobjectArray {
+    let Ok(url) = env.get_string(&url) else { return null_mut() };
+    let url: String = url.into();
+    let Some(destination) = crate::deep_link::parse(&url) else { return null_mut() };
+
+    use crate::deep_link::Destination::*;
+    let parts = match &destination {
+        Settings => ["settings", "", ""],
+        Donate => ["donate", "", ""],
+        Plugins => ["plugins", "", ""],
+        PluginStore => ["store", "", ""],
+        Markup => ["markup", "", ""],
+        Sound => ["sound", "", ""],
+        Streamer => ["streamer", "", ""],
+        Profile => ["profile", "", ""],
+        Badges => ["badges", "", ""],
+        Fonts => ["fonts", "", ""],
+        Updates => ["updates", "", ""],
+        Wall(argument) => ["wall", argument, ""],
+        External(target) => ["", "", target],
+        Unknown(name) => [name.as_str(), "", ""],
+    };
+    let Ok(array) = env.new_object_array(3, "java/lang/String", jni::objects::JObject::null())
+        else { return null_mut() };
+    for (index, part) in parts.into_iter().enumerate() {
+        let Ok(part) = env.new_string(part) else { return null_mut() };
+        if env.set_object_array_element(&array, index as jint, part).is_err() {
+            return null_mut();
+        }
+    }
+    array.into_raw()
+}

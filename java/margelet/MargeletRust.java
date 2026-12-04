@@ -64,6 +64,69 @@ public final class MargeletRust {
         return lines <= 0 ? Integer.MAX_VALUE : lines;
     }
 
+    static String[] route(String url) {
+        if (LOADED) {
+            try {
+                return routeNative(url);
+            } catch (UnsatisfiedLinkError ignored) {
+            }
+        }
+        return null;
+    }
+
+    /** One instance per phone input view. Calls are serialized on the UI thread. */
+    public static final class LoginAttempt {
+        private int state;
+
+        public int start() {
+            if (LOADED) {
+                try {
+                    return state = startLoginNative(state);
+                } catch (UnsatisfiedLinkError ignored) {
+                }
+            }
+            return state = (state + 1) | Integer.MIN_VALUE;
+        }
+
+        public boolean finish(int attempt) {
+            int finished = state;
+            if (LOADED) {
+                try {
+                    finished = finishLoginNative(state, attempt);
+                    return commit(finished);
+                } catch (UnsatisfiedLinkError ignored) {
+                }
+            }
+            return commit(state == attempt && state < 0 ? state & Integer.MAX_VALUE : state);
+        }
+
+        private boolean commit(int finished) {
+            if (finished == state) {
+                return false;
+            }
+            state = finished;
+            return true;
+        }
+
+        public void cancel() {
+            finish(state);
+        }
+
+        public long timeoutMillis() {
+            if (LOADED) {
+                try {
+                    return loginTimeoutNative();
+                } catch (UnsatisfiedLinkError ignored) {
+                }
+            }
+            return 30_000;
+        }
+    }
+
+    private static native String[] routeNative(String url);
+    private static native int startLoginNative(int previous);
+    private static native int finishLoginNative(int state, int attempt);
+    private static native int loginTimeoutNative();
     private static native String maskNative(String value);
     private static native String pluginNameNative(String filename);
     private static native int lineLimitNative(int lines);

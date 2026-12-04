@@ -2,6 +2,7 @@
 mod android;
 
 pub mod deep_link;
+pub mod login;
 pub mod rich_text;
 
 use std::borrow::Cow;

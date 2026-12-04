@@ -149,10 +149,12 @@ public class MargeletScheme {
         if (!is(url)) {
             return false;
         }
-        final String name = nameOf(url);
-        final String arg = argOf(url);
+        final String[] route = MargeletRust.route(url);
+        final String name = route != null ? route[0] : nameOf(url);
+        final String arg = route != null ? route[1] : argOf(url);
+        final String external = route != null ? route[2] : outsideOf(name);
         // На главный поток: отсюда открываются экраны, а их заводит только он.
-        AndroidUtilities.runOnUIThread(() -> show(name, arg));
+        AndroidUtilities.runOnUIThread(() -> show(name, arg, external));
         return true;
     }
 
@@ -160,15 +162,14 @@ public class MargeletScheme {
         return is(uri) && open(uri.toString());
     }
 
-    private static void show(String name, String arg) {
+    private static void show(String name, String arg, String outside) {
         final BaseFragment from = LaunchActivity.getLastFragment();
         if (from == null) {
             // Показывать некуда: приложение свёрнуто или ещё не поднялось.
             return;
         }
         try {
-            final String outside = outsideOf(name);
-            if (outside != null) {
+            if (outside != null && !outside.isEmpty()) {
                 Browser.openUrl(from.getContext(), outside);
                 return;
             }
