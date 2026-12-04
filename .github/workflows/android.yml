@@ -1,0 +1,105 @@
+name: Build SbaGram APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sbagram-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      ANDROID_NDK_VERSION: '27.2.12479018'
+      SBAGRAM_KEYSTORE_BASE64: ${{ secrets.SBAGRAM_KEYSTORE_BASE64 }}
+      SBAGRAM_KEYSTORE_PASSWORD: ${{ secrets.SBAGRAM_KEYSTORE_PASSWORD }}
+      SBAGRAM_KEY_ALIAS: ${{ secrets.SBAGRAM_KEY_ALIAS }}
+      SBAGRAM_KEY_PASSWORD: ${{ secrets.SBAGRAM_KEY_PASSWORD }}
+      SBAGRAM_API_ID: ${{ secrets.SBAGRAM_API_ID }}
+      SBAGRAM_API_HASH: ${{ secrets.SBAGRAM_API_HASH }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK and Rust tools
+        run: |
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;$ANDROID_NDK_VERSION" "cmake;3.22.1"
+          rustup target add aarch64-linux-android
+          cargo install cargo-ndk --locked
+          cargo test --manifest-path rust/Cargo.toml
+
+      - name: Prepare Telegram sources
+        run: |
+          git init telegram
+          git -C telegram remote add origin https://github.com/DrKLO/Telegram.git
+          git -C telegram fetch --depth 1 origin "$(cat patch/UPSTREAM)"
+          git -C telegram checkout --detach FETCH_HEAD
+          git -C telegram submodule update --init --recursive
+          git -C telegram apply --check "$GITHUB_WORKSPACE/patch/margelet.patch"
+          git -C telegram apply "$GITHUB_WORKSPACE/patch/margelet.patch"
+          python tools/brand_sbagram.py telegram
+
+      - name: Build native libraries
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_SDK_ROOT/ndk/$ANDROID_NDK_VERSION"
+          bash tools/build_android_rust.sh telegram
+          cd telegram/TMessagesProj/jni/prebuild
+          ABIS=arm64-v8a bash build_prisma.sh
+
+      - name: Build and verify APK
+        run: |
+          umask 077
+          keystore="$RUNNER_TEMP/sbagram.jks"
+          if [[ -n "$SBAGRAM_KEYSTORE_BASE64" ]]; then
+            printf '%s' "$SBAGRAM_KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          else
+            SBAGRAM_KEYSTORE_PASSWORD=$(openssl rand -hex 24)
+            SBAGRAM_KEY_PASSWORD="$SBAGRAM_KEYSTORE_PASSWORD"
+            SBAGRAM_KEY_ALIAS=sbagram
+            export SBAGRAM_KEYSTORE_PASSWORD
+            keytool -genkeypair -storetype PKCS12 -keystore "$keystore" \
+              -storepass:env SBAGRAM_KEYSTORE_PASSWORD -alias "$SBAGRAM_KEY_ALIAS" \
+              -keyalg RSA -keysize 2048 -validity 365 -dname 'CN=SbaGram CI'
+            echo '::notice::This APK uses a temporary key. Set the signing secrets to install future updates over it.'
+          fi
+          {
+            printf 'sdk.dir=%s\nMARGY_STORE_FILE=%s\n' "$ANDROID_SDK_ROOT" "$keystore"
+            printf 'MARGY_STORE_PASSWORD=%s\nMARGY_KEY_ALIAS=%s\nMARGY_KEY_PASSWORD=%s\n' \
+              "$SBAGRAM_KEYSTORE_PASSWORD" "$SBAGRAM_KEY_ALIAS" "$SBAGRAM_KEY_PASSWORD"
+            if [[ -n "$SBAGRAM_API_ID" && -n "$SBAGRAM_API_HASH" ]]; then
+              printf 'MARGY_APP_ID=%s\nMARGY_APP_HASH=%s\n' "$SBAGRAM_API_ID" "$SBAGRAM_API_HASH"
+            fi
+          } > telegram/local.properties
+          trap 'rm -f "$keystore" telegram/local.properties' EXIT
+          (cd telegram && bash ./gradlew --no-daemon :TMessagesProj_AppStandalone:assembleAfatStandalone)
+          mapfile -t apks < <(find telegram/TMessagesProj_AppStandalone/build/outputs/apk/afat/standalone -name '*.apk' -type f)
+          [[ "${#apks[@]}" -eq 1 ]]
+          mkdir -p dist
+          cp "${apks[0]}" dist/SbaGram-arm64.apk
+          "$ANDROID_SDK_ROOT/build-tools/36.0.0/apksigner" verify dist/SbaGram-arm64.apk
+          unzip -Z1 dist/SbaGram-arm64.apk | grep -Fx 'lib/arm64-v8a/libmargygram_core.so'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SbaGram-arm64
+          path: dist/SbaGram-arm64.apk
+          if-no-files-found: error

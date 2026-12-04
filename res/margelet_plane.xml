@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Знак Margy Gram: скруглённый самолётик (Material Symbols Rounded «navigation», Apache 2.0), tools/plane_glyph.py -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:scaleX="0.076865" android:scaleY="0.059127" android:translateX="17.1046" android:translateY="82.3712">
+        <group>
+            <clip-path android:pathData="M0,-960 L480.00,-960 L480.00,0 L0,0 Z" />
+            <path android:fillColor="#FFFFFF" android:pathData="M480-252 207-128q-9.75 5-18.37 2.5Q180-128 174-133.89q-6-5.88-8.5-14.71-2.5-8.83 2.5-18.4l285-650q3.65-9 11.3-13.5 7.66-4.5 15.68-4.5t15.69 4.5Q503.35-826 507-817l285 650q5 9.57 2.5 18.4-2.5 8.83-8.5 14.71-6 5.89-14.62 8.39-8.63 2.5-18.38-2.5L480-252Z" />
+        </group>
+        <group>
+            <clip-path android:pathData="M480.00,-960 L960,-960 L960,0 L480.00,0 Z" />
+            <path android:fillColor="#E8EEF8" android:pathData="M480-252 207-128q-9.75 5-18.37 2.5Q180-128 174-133.89q-6-5.88-8.5-14.71-2.5-8.83 2.5-18.4l285-650q3.65-9 11.3-13.5 7.66-4.5 15.68-4.5t15.69 4.5Q503.35-826 507-817l285 650q5 9.57 2.5 18.4-2.5 8.83-8.5 14.71-6 5.89-14.62 8.39-8.63 2.5-18.38-2.5L480-252Z" />
+        </group>
+    </group>
+</vector>

@@ -1,0 +1,34 @@
+"""Apply SbaGram launcher branding to the patched Telegram checkout."""
+from pathlib import Path
+import re
+import shutil
+import sys
+
+checkout = Path(sys.argv[1])
+root = Path(__file__).resolve().parents[1]
+properties = checkout / "gradle.properties"
+original = properties.read_text()
+updated, count = re.subn(r"^APP_PACKAGE=.*$", "APP_PACKAGE=io.github.afimin128899.sbagram",
+                         original, flags=re.MULTILINE)
+if count != 1:
+    raise ValueError(f"Expected exactly one APP_PACKAGE in {properties}")
+properties.write_text(updated)
+
+for module in ("TMessagesProj", "TMessagesProj_AppStandalone"):
+    res = checkout / module / "src/main/res"
+    for strings in res.glob("values*/strings.xml"):
+        original = strings.read_text()
+        updated = re.sub(r'(<string name="AppName(?:Beta)?">)[^<]*(</string>)',
+                         r"\g<1>SbaGram\g<2>", original)
+        if updated != original:
+            strings.write_text(updated)
+
+res = checkout / "TMessagesProj_AppStandalone/src/main/res"
+for manifest in (checkout / "TMessagesProj_AppStandalone/src").rglob("AndroidManifest.xml"):
+    original = manifest.read_text()
+    updated = original.replace("@mipmap/ic_launcher_sa", "@drawable/sbagram_launcher")
+    if updated != original:
+        manifest.write_text(updated)
+drawable = res / "drawable-nodpi"
+drawable.mkdir(parents=True, exist_ok=True)
+shutil.copyfile(root / "assets/sbagram-icon.png", drawable / "sbagram_launcher.png")
