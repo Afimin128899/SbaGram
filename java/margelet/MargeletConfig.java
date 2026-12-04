@@ -17,7 +17,7 @@ public class MargeletConfig {
     public static final int INPUT_LINES_DEFAULT = 6;
     public static final float INPUT_TEXT_SIZE_DEFAULT = 18f;
 
-    public static final String APP_NAME = "Margy Gram";
+    public static final String APP_NAME = "SbaGram";
 
     /**
      * Номер этой сборки. По нему клиент понимает, что на гитхабе лежит версия

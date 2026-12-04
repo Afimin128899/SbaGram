@@ -1,26 +1,12 @@
-<div align="center">
+# SbaGram
 
-<img src="assets/banner.png" alt="Margy" width="640">
+<img src="assets/sbagram-icon.png" alt="SbaGram" width="144">
 
-**Форк телеграма для андроида.**
-Раньше назывался **Margelet**, потом Margy. С 2.0 это **Margy Gram (MargyG)**: новый пакет
-`cat.narezany.margygram` и своя подпись, поэтому ставится рядом со старым, а не поверх.
-Собирается из [DrKLO/Telegram](https://github.com/DrKLO/Telegram) с патчем из этого репозитория.
+Клиент Telegram для Android на основе Margy Gram.
 
-[English](README.md) · [中文](README.zh.md)
+Сборки для ARM64 публикуются в [GitHub Actions](https://github.com/Afimin128899/SbaGram/actions/workflows/android.yml). Пакет приложения — `io.github.afimin128899.sbagram`.
 
-[![канал](https://img.shields.io/badge/канал-margeletter-8DD1B0?style=flat-square)](https://t.me/margygram)
-[![форум](https://img.shields.io/badge/форум-margeletforum-8DD1B0?style=flat-square)](https://t.me/margeletforum)
-[![лицензия](https://img.shields.io/badge/лицензия-GPL--2.0--or--later-8DD1B0?style=flat-square)](#лицензия)
-
-</div>
-
----
-
-Пакет `cat.narezany.margygram`. Встаёт **рядом** с обычным телеграмом, не поверх.
-Только arm64.
-
-Всё, что добавляет форк, лежит в одном месте: **Настройки → Margy Gram**, первой строкой.
+[English](README.md) · [中文](README.zh.md) · [Атрибуция](ATTRIBUTION.md)
 
 ## Что добавлено
 
@@ -162,7 +148,7 @@
 <details>
 <summary><b>Плагины на питоне</b></summary>
 
-«Настройки → Margy Gram → Плагины». Плагин — архив `.sba`: манифест, `main.py`,
+«Настройки → SbaGram → Плагины». Плагин — архив `.sba`: манифест, `main.py`,
 дальше что угодно. Установка из файла, список, консоль с ошибками.
 
 Песочницы нет. Плагин работает внутри приложения и может всё, что может оно;
@@ -186,12 +172,13 @@
 ```bash
 git clone https://github.com/DrKLO/Telegram
 cd Telegram
-git checkout $(cat ../MargyGram/patch/UPSTREAM)
+git checkout $(cat ../SbaGram/patch/UPSTREAM)
 git submodule update --init --recursive
-git apply ../MargyGram/patch/margelet.patch
+git apply ../SbaGram/patch/margelet.patch
+python3 ../SbaGram/tools/brand_sbagram.py .
 rustup target add aarch64-linux-android
-cargo install cargo-ndk --locked
-ANDROID_NDK_HOME="${ANDROID_SDK_ROOT:-${ANDROID_HOME:?}}/ndk/27.2.12479018" bash ../MargyGram/tools/build_android_rust.sh .
+cargo install cargo-ndk --version 4.1.2 --locked
+ANDROID_NDK_HOME="${ANDROID_SDK_ROOT:-${ANDROID_HOME:?}}/ndk/27.2.12479018" bash ../SbaGram/tools/build_android_rust.sh .
 # libprisma.a в исходниках телеграма старее их же кода, его надо пересобрать
 (cd TMessagesProj/jni/prebuild && ABIS=arm64-v8a bash build_prisma.sh)
 # свои api_id и api_hash с https://my.telegram.org — в local.properties:

@@ -1,32 +1,12 @@
 # SbaGram
 
-Android-сборки для ARM64 доступны в артефактах [GitHub Actions](https://github.com/Afimin128899/SbaGram/actions/workflows/android.yml). Пакет приложения: `io.github.afimin128899.sbagram`.
+<img src="assets/sbagram-icon.png" alt="SbaGram" width="144">
 
-Сборка использует Telegram Android и исходники Margy Gram. См. [атрибуцию](ATTRIBUTION.md).
+An Android Telegram client based on Margy Gram.
 
-<div align="center">
+Builds for ARM64 are published as [GitHub Actions artifacts](https://github.com/Afimin128899/SbaGram/actions/workflows/android.yml). Package: `io.github.afimin128899.sbagram`.
 
-<img src="assets/banner.png" alt="Margy" width="640">
-
-**A Telegram fork for Android.**
-Formerly **Margelet**, then Margy. Since 2.0 it is **Margy Gram (MargyG)**: a new package,
-`cat.narezany.margygram`, and its own signature, so it installs next to the old one.
-Built from [DrKLO/Telegram](https://github.com/DrKLO/Telegram) with the patch in this repository.
-
-[Русский](README.ru.md) · [中文](README.zh.md)
-
-[![channel](https://img.shields.io/badge/channel-margygram-8DD1B0?style=flat-square)](https://t.me/margygram)
-[![forum](https://img.shields.io/badge/forum-margeletforum-8DD1B0?style=flat-square)](https://t.me/margeletforum)
-[![licence](https://img.shields.io/badge/licence-GPL--2.0--or--later-8DD1B0?style=flat-square)](#licence)
-
-</div>
-
----
-
-Package `cat.narezany.margygram`. It installs **next to** the official Telegram,
-not over it. arm64 only.
-
-Everything the fork adds lives in one place: **Settings → Margy Gram**, the first row.
+[Русский](README.ru.md) · [中文](README.zh.md) · [Upstream credits](ATTRIBUTION.md)
 
 ## What it adds
 
@@ -169,7 +149,7 @@ Somewhere. Want yours in the app? Write to [@narezany](https://t.me/narezany).
 <details>
 <summary><b>Python plugins</b></summary>
 
-Settings → Margy Gram → Plugins. A plugin is a `.sba` archive: a manifest,
+Settings → SbaGram → Plugins. A plugin is a `.sba` archive: a manifest,
 `main.py`, and anything else it needs. Install from a file, a list, a console
 with errors.
 
@@ -194,12 +174,13 @@ You need SDK 36 with build-tools 36.0.0, NDK 27.2.12479018 and JDK 21.
 ```bash
 git clone https://github.com/DrKLO/Telegram
 cd Telegram
-git checkout $(cat ../MargyGram/patch/UPSTREAM)
+git checkout $(cat ../SbaGram/patch/UPSTREAM)
 git submodule update --init --recursive
-git apply ../MargyGram/patch/margelet.patch
+git apply ../SbaGram/patch/margelet.patch
+python3 ../SbaGram/tools/brand_sbagram.py .
 rustup target add aarch64-linux-android
-cargo install cargo-ndk --locked
-ANDROID_NDK_HOME="${ANDROID_SDK_ROOT:-${ANDROID_HOME:?}}/ndk/27.2.12479018" bash ../MargyGram/tools/build_android_rust.sh .
+cargo install cargo-ndk --version 4.1.2 --locked
+ANDROID_NDK_HOME="${ANDROID_SDK_ROOT:-${ANDROID_HOME:?}}/ndk/27.2.12479018" bash ../SbaGram/tools/build_android_rust.sh .
 # Telegram's prebuilt libprisma.a is older than its own code, rebuild it
 (cd TMessagesProj/jni/prebuild && ABIS=arm64-v8a bash build_prisma.sh)
 # your own api_id / api_hash from https://my.telegram.org go to local.properties:

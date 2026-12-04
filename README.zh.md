@@ -1,27 +1,12 @@
-<div align="center">
+# SbaGram
 
-<img src="assets/banner.png" alt="Margy" width="640">
+<img src="assets/sbagram-icon.png" alt="SbaGram" width="144">
 
-**安卓上的 Telegram 分支客户端。**
-原名 **Margelet**，后改名 Margy。从 2.0 起叫 **Margy Gram (MargyG)**：新包名
-`cat.narezany.margygram`，自己的签名，所以会和旧版并存安装，而不是覆盖。
-基于 [DrKLO/Telegram](https://github.com/DrKLO/Telegram)，应用本仓库中的补丁构建。
+基于 Margy Gram 的 Android Telegram 客户端。
 
-[English](README.md) · [Русский](README.ru.md)
+ARM64 安装包通过 [GitHub Actions](https://github.com/Afimin128899/SbaGram/actions/workflows/android.yml) 发布。应用包名为 `io.github.afimin128899.sbagram`。
 
-[![频道](https://img.shields.io/badge/频道-margeletter-8DD1B0?style=flat-square)](https://t.me/margygram)
-[![论坛](https://img.shields.io/badge/论坛-margeletforum-8DD1B0?style=flat-square)](https://t.me/margeletforum)
-[![许可证](https://img.shields.io/badge/许可证-GPL--2.0--or--later-8DD1B0?style=flat-square)](#许可证)
-
-</div>
-
-> 这份中文说明由 Claude（本项目的开发助手）翻译，未经母语者校对。发现错误请到论坛指出。
-
----
-
-包名 `cat.narezany.margygram`，与官方 Telegram **并存**安装，不会覆盖。仅支持 arm64。
-
-分支添加的功能都在一处：**设置 → Margy Gram**，位于第一行。
+[English](README.md) · [Русский](README.ru.md) · [上游项目致谢](ATTRIBUTION.md)
 
 ## 新增功能
 
@@ -143,7 +128,7 @@ Margy 的频道和论坛也各有一枚。那里的徽章回答的是「这是�
 <details>
 <summary><b>Python 插件</b></summary>
 
-设置 → Margy Gram → 插件。插件就是 `.sba` 压缩包：清单、`main.py`，以及它需要的
+设置 → SbaGram → 插件。插件就是 `.sba` 压缩包：清单、`main.py`，以及它需要的
 其它文件。可从文件安装，有列表，有带错误的控制台。
 
 没有沙箱。插件在应用内部运行，应用能做的它都能做；清单里的权限只是作者的说法，
@@ -161,12 +146,13 @@ Margy 的频道和论坛也各有一枚。那里的徽章回答的是「这是�
 ```bash
 git clone https://github.com/DrKLO/Telegram
 cd Telegram
-git checkout $(cat ../MargyGram/patch/UPSTREAM)
+git checkout $(cat ../SbaGram/patch/UPSTREAM)
 git submodule update --init --recursive
-git apply ../MargyGram/patch/margelet.patch
+git apply ../SbaGram/patch/margelet.patch
+python3 ../SbaGram/tools/brand_sbagram.py .
 rustup target add aarch64-linux-android
-cargo install cargo-ndk --locked
-ANDROID_NDK_HOME="${ANDROID_SDK_ROOT:-${ANDROID_HOME:?}}/ndk/27.2.12479018" bash ../MargyGram/tools/build_android_rust.sh .
+cargo install cargo-ndk --version 4.1.2 --locked
+ANDROID_NDK_HOME="${ANDROID_SDK_ROOT:-${ANDROID_HOME:?}}/ndk/27.2.12479018" bash ../SbaGram/tools/build_android_rust.sh .
 # Telegram 自带的 libprisma.a 比它的代码旧，需要重新编译
 (cd TMessagesProj/jni/prebuild && ABIS=arm64-v8a bash build_prisma.sh)
 # 你自己的 api_id / api_hash（来自 https://my.telegram.org）写进 local.properties：

@@ -4314,7 +4314,7 @@ index 0000000000000000000000000000000000000000..4ebf12371fc1664462d58fe003eb7fb3
 +    public static final int INPUT_LINES_DEFAULT = 6;
 +    public static final float INPUT_TEXT_SIZE_DEFAULT = 18f;
 +
-+    public static final String APP_NAME = "Margy Gram";
++    public static final String APP_NAME = "SbaGram";
 +
 +    /**
 +     * Номер этой сборки. По нему клиент понимает, что на гитхабе лежит версия
@@ -51724,8 +51724,8 @@ index 8b870043..76346534 100644
  <resources>
 -    <string name="AppName">تيليجرام</string>
 -    <string name="AppNameBeta">(Beta) تيليجرام</string>
-+    <string name="AppName">Margy Gram</string>
-+    <string name="AppNameBeta">Margy Gram</string>
++    <string name="AppName">SbaGram</string>
++    <string name="AppNameBeta">SbaGram</string>
      <string name="LanguageName">العربية</string>
      <string name="English">الإنجليزية</string>
      <string name="LanguageNameInEnglish">Arabic</string>
@@ -51738,8 +51738,8 @@ index 9054784a..a166d363 100644
  <resources>
 -    <string name="AppName">Telegram</string>
 -    <string name="AppNameBeta">Telegram Beta</string>
-+    <string name="AppName">Margy Gram</string>
-+    <string name="AppNameBeta">Margy Gram</string>
++    <string name="AppName">SbaGram</string>
++    <string name="AppNameBeta">SbaGram</string>
      <string name="LanguageName">Deutsch</string>
      <string name="English">Englisch</string>
      <string name="LanguageNameInEnglish">German</string>
@@ -51752,8 +51752,8 @@ index 4779808e..9b682004 100644
  <resources>
 -    <string name="AppName">Telegram</string>
 -    <string name="AppNameBeta">Telegram Beta</string>
-+    <string name="AppName">Margy Gram</string>
-+    <string name="AppNameBeta">Margy Gram</string>
++    <string name="AppName">SbaGram</string>
++    <string name="AppNameBeta">SbaGram</string>
      <string name="LanguageName">Español</string>
      <string name="English">Inglés</string>
      <string name="LanguageNameInEnglish">Spanish</string>
@@ -51766,8 +51766,8 @@ index 3e7688d9..6c6d81da 100644
  <resources>
 -    <string name="AppName">Telegram</string>
 -    <string name="AppNameBeta">Telegram Beta</string>
-+    <string name="AppName">Margy Gram</string>
-+    <string name="AppNameBeta">Margy Gram</string>
++    <string name="AppName">SbaGram</string>
++    <string name="AppNameBeta">SbaGram</string>
      <string name="LanguageName">Italiano</string>
      <string name="English">Inglese</string>
      <string name="LanguageNameInEnglish">Italian</string>
@@ -51780,8 +51780,8 @@ index 6f75e2ef..d6c33c26 100644
  <resources>
 -    <string name="AppName">텔레그램</string>
 -    <string name="AppNameBeta">텔레그램</string>
-+    <string name="AppName">Margy Gram</string>
-+    <string name="AppNameBeta">Margy Gram</string>
++    <string name="AppName">SbaGram</string>
++    <string name="AppNameBeta">SbaGram</string>
      <string name="LanguageName">한국어</string>
      <string name="English">영어</string>
      <string name="LanguageNameInEnglish">한국어</string>
@@ -51794,8 +51794,8 @@ index f3df87e8..66a61197 100644
  <resources>
 -    <string name="AppName">Telegram</string>
 -    <string name="AppNameBeta">Telegram-bèta</string>
-+    <string name="AppName">Margy Gram</string>
-+    <string name="AppNameBeta">Margy Gram</string>
++    <string name="AppName">SbaGram</string>
++    <string name="AppNameBeta">SbaGram</string>
      <string name="LanguageName">Nederlands</string>
      <string name="English">Engels</string>
      <string name="LanguageNameInEnglish">Dutch</string>
@@ -51808,8 +51808,8 @@ index 03d0ba33..d4a16a0f 100644
  <resources>
 -    <string name="AppName">Telegram</string>
 -    <string name="AppNameBeta">Telegram Beta</string>
-+    <string name="AppName">Margy Gram</string>
-+    <string name="AppNameBeta">Margy Gram</string>
++    <string name="AppName">SbaGram</string>
++    <string name="AppNameBeta">SbaGram</string>
      <string name="LanguageName">Português (Brasil)</string>
      <string name="English">Inglês</string>
      <string name="LanguageNameInEnglish">Portuguese (Brazil)</string>
@@ -51822,8 +51822,8 @@ index 24c56292..174112cc 100644
  <resources>
 -    <string name="AppName">Telegram</string>
 -    <string name="AppNameBeta">Telegram Beta</string>
-+    <string name="AppName">Margy Gram</string>
-+    <string name="AppNameBeta">Margy Gram</string>
++    <string name="AppName">SbaGram</string>
++    <string name="AppNameBeta">SbaGram</string>
      <string name="LanguageName">Русский</string>
      <string name="English">Английский</string>
      <string name="LanguageNameInEnglish">Russian</string>
@@ -51846,19 +51846,19 @@ index 24c56292..174112cc 100644
 +    <string name="MargeletUpdatesInfo">Как часто искать новую версию</string>
 +    <string name="MargeletUpdatesHeader">Проверять обновления и значки</string>
 +    <string name="MargeletUpdatesOff">Никогда</string>
-+    <string name="MargeletUpdatesAbout">Margy Gram проверяет новую версию и значки. Обновление предложит полоской под чатами, само ничего не ставит.</string>
++    <string name="MargeletUpdatesAbout">SbaGram проверяет новую версию и значки. Обновление предложит полоской под чатами, само ничего не ставит.</string>
 +    <string name="MargeletUpdatesNow">Проверить сейчас</string>
 +    <string name="MargeletVersionLabel">Версия %1$s</string>
-+    <string name="MargeletExteraAbout">«%1$s» написан под exteraGram. Margy Gram умеет его принять: питон там и тут один и тот же, в одном и том же телеграме, поэтому файл едет почти как есть.</string>
++    <string name="MargeletExteraAbout">«%1$s» написан под exteraGram. SbaGram умеет его принять: питон там и тут один и тот же, в одном и том же телеграме, поэтому файл едет почти как есть.</string>
 +    <string name="MargeletExteraConvert">Принять</string>
 +    <string name="MargeletExteraMissing">Чего здесь не будет:</string>
 +    <string name="MargeletExteraTitle">Плагин из exteraGram</string>
-+    <string name="MargeletExteraUnknownModule">модуль %1$s — у Margy Gram его нет</string>
++    <string name="MargeletExteraUnknownModule">модуль %1$s — у SbaGram его нет</string>
 +    <string name="MargeletHideAllChats">Прятать папку «Все чаты»</string>
 +    <string name="MargeletHideAllChatsAbout">Вкладка сверху списка чатов. Прячется, только пока есть другие папки, — иначе от полосы вкладок не осталось бы ничего.</string>
 +    <string name="MargyMaterialYou">Material You</string>
 +    <string name="MargyMaterialYouAbout">Цвета обоев телефона, скруглённые карточки, волнистая загрузка и переключатели Material 3. Выключите, чтобы вернуть обычные темы Telegram.</string>
-+    <string name="MargyMaterialYouAboutOld">Мятные цвета Margy Gram (цвета обоев бывают с Android 12), скруглённые карточки, волнистая загрузка и переключатели Material 3. Выключите, чтобы вернуть обычные темы Telegram.</string>
++    <string name="MargyMaterialYouAboutOld">Мятные цвета SbaGram (цвета обоев бывают с Android 12), скруглённые карточки, волнистая загрузка и переключатели Material 3. Выключите, чтобы вернуть обычные темы Telegram.</string>
 +    <string name="MargyUploadingToProfile">Загружаю трек в профиль…</string>
 +    <string name="MargyUploadFailed">Не удалось загрузить трек</string>
 +    <string name="MargyTilcayoTitle">Тилкайо рядом</string>
@@ -51960,7 +51960,7 @@ index 24c56292..174112cc 100644
 +    <string name="MargyStreakLeft_few">%1$d дня</string>
 +    <string name="MargyStreakLeft_many">%1$d дней</string>
 +    <string name="MargyStreakLeft_other">%1$d дня</string>
-+    <string name="MargySentCaption">Отправил трек через плеер Margy Gram!</string>
++    <string name="MargySentCaption">Отправил трек через плеер SbaGram!</string>
 +    <string name="CopyPhoto">Копировать фото</string>
 +    <string name="PhotoCopied">Фото скопировано</string>
 +    <string name="MargyUnlike">Убрать из понравившихся</string>
@@ -52105,7 +52105,7 @@ index 24c56292..174112cc 100644
 +    <string name="MargyStateNone">Не стоит</string>
 +    <string name="MargyBannerSet">Стоит, нажми, чтобы сменить</string>
 +    <string name="MargyOwnNothing">Ни баннера, ни градиента</string>
-+    <string name="MargyOwnAbout">Видно всем, у кого Margy Gram. Ставится через бота @margy_robot от вашего аккаунта.</string>
++    <string name="MargyOwnAbout">Видно всем, у кого SbaGram. Ставится через бота @margy_robot от вашего аккаунта.</string>
 +    <string name="MargyPreviewIn">Как тебе новые цвета?</string>
 +    <string name="MargyPreviewOut">Это цвета моих обоев</string>
 +    <string name="MargyPreviewAnd">и</string>
@@ -52131,7 +52131,7 @@ index 24c56292..174112cc 100644
 +    <string name="MargyPluginHooks">Меняет методы самого приложения</string>
 +    <string name="MargyPluginWarn">Разрешения пишет автор, приложение их не проверяет. Код открыт, его можно прочитать.</string>
 +    <string name="MargyPluginCode">Код</string>
-+    <string name="MargySecAbout">О Margy Gram</string>
++    <string name="MargySecAbout">О SbaGram</string>
 +    <string name="MargySecLookShort">Material You, шрифт, поле ввода, оформление</string>
 +    <string name="MargySecChatsShort">Папки, музыка, подарки</string>
 +    <string name="MargySecProfileShort">Баннер, градиент, стена, значки</string>
@@ -52172,7 +52172,7 @@ index 24c56292..174112cc 100644
 +    <string name="MargeletProxy">Встроенный прокси</string>
 +    <string name="MargeletProxyAbout">Соединение идёт через websocket к серверам самого Telegram.</string>
 +    <string name="MargeletProxyDontAsk">Больше не спрашивать</string>
-+    <string name="MargeletProxyOffer">Связь не поднимается, а телефон говорит, что ты в России. У Margy Gram есть встроенный прокси: он заворачивает соединение в websocket к собственным дата-центрам телеграма, без чужих серверов. Включить?</string>
++    <string name="MargeletProxyOffer">Связь не поднимается, а телефон говорит, что ты в России. У SbaGram есть встроенный прокси: он заворачивает соединение в websocket к собственным дата-центрам телеграма, без чужих серверов. Включить?</string>
 +    <string name="MargeletProxyOfferTitle">Телеграм не подключается</string>
 +    <string name="MargeletProxyTurnOn">Включить</string>
 +    <string name="MargeletWall">Стена</string>
@@ -52192,8 +52192,8 @@ index 24c56292..174112cc 100644
 +    <string name="MargeletBannerHeader">Баннер</string>
 +    <string name="MargeletBannerPick">Выбрать картинку</string>
 +    <string name="MargeletBannerRemove">Убрать баннер</string>
-+    <string name="MargeletBannerAbout">Картинка за аватаркой. Видна всем, у кого Margy Gram.</string>
-+    <string name="MargeletBannerWarn">Картинка уходит в публичную группу @margy_underground. Там её видит кто угодно, в том числе те, у кого Margy Gram нет. Удалить её вы можете сами, прямо в группе.</string>
++    <string name="MargeletBannerAbout">Картинка за аватаркой. Видна всем, у кого SbaGram.</string>
++    <string name="MargeletBannerWarn">Картинка уходит в публичную группу @margy_underground. Там её видит кто угодно, в том числе те, у кого SbaGram нет. Удалить её вы можете сами, прямо в группе.</string>
 +    <string name="MargeletBannerShow">Показывать чужие баннеры</string>
 +    <string name="MargeletGradientHeader">Градиент профиля</string>
 +    <string name="MargeletGradientPick">Выбрать градиент</string>
@@ -52203,14 +52203,14 @@ index 24c56292..174112cc 100644
 +    <string name="MargeletGradientRemoved">Градиент убран</string>
 +    <string name="MargeletGradientNone">Градиента у вас и не было</string>
 +    <string name="MargeletGradientShow">Показывать чужие градиенты</string>
-+    <string name="MargeletGradientAbout">Два цвета для шапки профиля и кнопок под аватаркой. Видны всем, у кого Margy Gram.</string>
++    <string name="MargeletGradientAbout">Два цвета для шапки профиля и кнопок под аватаркой. Видны всем, у кого SbaGram.</string>
 +    <string name="MargeletBannerSaved">Баннер поставлен</string>
 +    <string name="MargeletBannerRemoved">Баннер убран</string>
 +    <string name="MargeletBannerNone">Убирать было нечего: баннера нет.</string>
 +    <string name="MargeletGroupUnreachable">Не достучались до группы. Попробуй, когда связь вернётся.</string>
 +    <string name="MargeletWallOpenMine">Моя стена</string>
 +    <string name="MargeletWallMine">меня</string>
-+    <string name="MargeletSchemeUnknown">Такой вкладки в Margy Gram нет: %1$s</string>
++    <string name="MargeletSchemeUnknown">Такой вкладки в SbaGram нет: %1$s</string>
 +    <string name="MargeletWallAbout">Что о человеке написали другие. Хозяин стены не может это удалить.</string>
 +    <string name="MargeletProfileGroup">Где всё это лежит</string>
 +    <string name="MargeletProfileGroupAbout">Баннеры и стены лежат сообщениями в публичной группе. Подпись ставит Telegram, подделать её нельзя.</string>
@@ -52293,10 +52293,10 @@ index 24c56292..174112cc 100644
 +    <string name="MargeletBadgeChannelAbout">Единственный официальный канал Margy Gram.</string>
 +    <string name="MargeletBadgeForumTitle">Форум Margy Gram</string>
 +    <string name="MargeletBadgeForumAbout">Единственный официальный форум Margy Gram.</string>
-+    <string name="MargeletBadgeRow">Значок Margy Gram</string>
-+    <string name="MargeletBadgeCatTitle">Кот в Margy Gram</string>
++    <string name="MargeletBadgeRow">Значок SbaGram</string>
++    <string name="MargeletBadgeCatTitle">Кот в SbaGram</string>
 +    <string name="MargeletBadgeCatAbout">Кот этого человека живёт в приложении.</string>
-+    <string name="MargeletBadges">Значки Margy Gram</string>
++    <string name="MargeletBadges">Значки SbaGram</string>
 +    <string name="MargeletBadgesAbout">Значки у имён в профилях и в списке чатов.</string>
 +    <string name="MargeletCatFrom">Кот от %1$s</string>
 +    <string name="MargeletMarkupSize">Размер</string>
@@ -52315,9 +52315,9 @@ index 24c56292..174112cc 100644
 +    <string name="MargeletBadgeGallery">Все значки</string>
 +    <string name="MargeletBadgeGalleryInfo">Посмотреть, какие бывают</string>
 +    <string name="MargeletFreeEmoji">Премиум-значки без премиума</string>
-+    <string name="MargeletFreeEmojiAbout">Видно только в Margy Gram, остальным придёт обычный эмодзи.</string>
++    <string name="MargeletFreeEmojiAbout">Видно только в SbaGram, остальным придёт обычный эмодзи.</string>
 +    <string name="MargeletEmojiWarnTitle">Премиум-значки</string>
-+    <string name="MargeletEmojiWarnText">Премиума у вас от этого не появится. Значок увидят только в Margy Gram, всем остальным придёт обычный запасной символ.</string>
++    <string name="MargeletEmojiWarnText">Премиума у вас от этого не появится. Значок увидят только в SbaGram, всем остальным придёт обычный запасной символ.</string>
 +    <string name="MargeletMarkup">Оформление</string>
 +    <string name="MargeletMarkupInfo">Своё оформление текста</string>
 +    <string name="MargeletMarkupAbout">Что показывать в чужих сообщениях. Отправлять можно всегда.</string>
@@ -52327,15 +52327,15 @@ index 24c56292..174112cc 100644
 +    <string name="MargeletCopyFormatted">Копировать с оформлением</string>
 +    <string name="MargeletCopyFormattedAbout">Пункт в меню сообщения. Обычное копирование кладёт голый текст, этот — с жирным, курсивом, ссылками и нашим оформлением.</string>
 +    <string name="MargeletAboutTitle">Что это</string>
-+    <string name="MargeletAboutText">Margy Gram — форк Telegram от @narezany: Material You, своё оформление текста, теги музыки, режим стримера, плагины, баннеры, градиенты и значки в профиле.\n\nИ да: никогда не нажимай на название на главном экране и никогда не долби по кнопке «Чаты».</string>
++    <string name="MargeletAboutText">SbaGram — клиент Telegram на основе Margy Gram: Material You, своё оформление текста, теги музыки, режим стримера, плагины, баннеры, градиенты и значки в профиле.\n\nИ да: никогда не нажимай на название на главном экране и никогда не долби по кнопке «Чаты».</string>
 +    <string name="MargeletMarkupWarnTitle">Своё оформление</string>
-+    <string name="MargeletMarkupWarnText">Это оформление видят только те, у кого стоит Margy Gram. У остальных сообщение придёт обычным текстом, без радуги, размера и прочего.</string>
++    <string name="MargeletMarkupWarnText">Это оформление видят только те, у кого стоит SbaGram. У остальных сообщение придёт обычным текстом, без радуги, размера и прочего.</string>
 +    <string name="MargeletDonate">Донат</string>
 +    <string name="MargeletDonateInfo">Если хочется поддержать форк</string>
 +    <string name="MargeletDonateYoomoney">ЮMoney</string>
 +    <string name="MargeletDonateRoblox">Роблокс, робуксами</string>
 +    <string name="MargeletDonateGift">Подарок в телеграме</string>
-+    <string name="MargeletDonateAbout">Нажатие копирует. Платных функций в Margy Gram нет.</string>
++    <string name="MargeletDonateAbout">Нажатие копирует. Платных функций в SbaGram нет.</string>
 +    <string name="MargeletDonateCopied">Скопировано</string>
 +    <string name="MargeletSeizure">Приступ</string>
 +    <string name="MargeletSeizureWarning">Предупреждение</string>
@@ -52369,8 +52369,8 @@ index 24c56292..174112cc 100644
 +    <string name="MargeletPluginAlreadyRestart">Та версия, что уже работает, доработает до перезапуска приложения.</string>
 +    <string name="MargeletPluginUpdateOk">Заменить</string>
 +    <string name="MargeletPluginInstallAndRun">Поставить и включить</string>
-+    <string name="MargeletPluginTooOld">Плагину нужен Margy Gram %1$s или новее. У вас %2$s.</string>
-+    <string name="MargeletPluginsRestart">Перезапустить Margy Gram</string>
++    <string name="MargeletPluginTooOld">Плагину нужен SbaGram %1$s или новее. У вас %2$s.</string>
++    <string name="MargeletPluginsRestart">Перезапустить SbaGram</string>
 +    <string name="MargeletHooks">Хуки методов (пока опытное)</string>
 +    <string name="MargeletHooksAbout">Плагины смогут подменять методы, как в Xposed. Кривой хук уронит запуск.</string>
 +    <string name="MargeletHooksWarn">Плагин сможет подменить любой метод приложения. Кривой хук способен уронить его прямо при запуске — и тогда выключить это будет негде, потому что настройки внутри того самого приложения.\n\nЗащита есть: если запуск с хуками не дожил до конца, следующий поднимется без них и скажет об этом. Но защита — это сетка, а не обещание.\n\nПриложение сейчас перезапустится.</string>
@@ -52411,8 +52411,8 @@ index d4683443..b490010a 100644
  <resources>
 -    <string name="AppName">Telegram</string>
 -    <string name="AppNameBeta">Telegram Beta</string>
-+    <string name="AppName">Margy Gram</string>
-+    <string name="AppNameBeta">Margy Gram</string>
++    <string name="AppName">SbaGram</string>
++    <string name="AppNameBeta">SbaGram</string>
      <string name="LanguageName">Українська</string>
      <string name="English">Англійська</string>
      <string name="LanguageNameInEnglish">Ukrainian</string>
@@ -52442,16 +52442,16 @@ index 00000000..678011b1
 +    <string name="MargeletUpdatesAbout">应用会去 GitHub 问有没有更新的版本、徽章列表有没有变化。新版本会在聊天列表底部用一条横幅提示；应用不会自行下载或安装。</string>
 +    <string name="MargeletUpdatesNow">立即检查</string>
 +    <string name="MargeletVersionLabel">版本 %1$s</string>
-+    <string name="MargeletExteraAbout">「%1$s」是为 exteraGram 写的。Margy Gram 可以接收它：两边的 Python 是同一个，跑在同一个 Telegram 里，所以这个文件几乎可以原样搬过来。</string>
++    <string name="MargeletExteraAbout">「%1$s」是为 exteraGram 写的。SbaGram 可以接收它：两边的 Python 是同一个，跑在同一个 Telegram 里，所以这个文件几乎可以原样搬过来。</string>
 +    <string name="MargeletExteraConvert">接收</string>
 +    <string name="MargeletExteraMissing">这里不会有的东西：</string>
 +    <string name="MargeletExteraTitle">来自 exteraGram 的插件</string>
-+    <string name="MargeletExteraUnknownModule">模块 %1$s — Margy Gram 没有它</string>
++    <string name="MargeletExteraUnknownModule">模块 %1$s — SbaGram 没有它</string>
 +    <string name="MargeletHideAllChats">隐藏「所有对话」文件夹</string>
 +    <string name="MargeletHideAllChatsAbout">聊天列表顶部那个标签页。只有在你还有别的文件夹时才隐藏——否则标签栏就什么都不剩了。</string>
 +    <string name="MargyMaterialYou">Material You</string>
 +    <string name="MargyMaterialYouAbout">使用手机壁纸的颜色、圆角卡片、波浪加载动画和 Material 3 开关。关闭后恢复 Telegram 的普通主题。</string>
-+    <string name="MargyMaterialYouAboutOld">使用 Margy Gram 的薄荷色(壁纸取色需要 Android 12)、圆角卡片、波浪加载动画和 Material 3 开关。关闭后恢复 Telegram 的普通主题。</string>
++    <string name="MargyMaterialYouAboutOld">使用 SbaGram 的薄荷色(壁纸取色需要 Android 12)、圆角卡片、波浪加载动画和 Material 3 开关。关闭后恢复 Telegram 的普通主题。</string>
 +    <string name="MargyUploadingToProfile">正在把歌曲上传到个人资料…</string>
 +    <string name="MargyUploadFailed">歌曲上传失败</string>
 +    <string name="MargyTilcayoTitle">附近的 Tilcayo</string>
@@ -52553,7 +52553,7 @@ index 00000000..678011b1
 +    <string name="MargyStreakLeft_few">%1$d 天</string>
 +    <string name="MargyStreakLeft_many">%1$d 天</string>
 +    <string name="MargyStreakLeft_other">%1$d 天</string>
-+    <string name="MargySentCaption">通过 Margy Gram 播放器发送了这首歌！</string>
++    <string name="MargySentCaption">通过 SbaGram 播放器发送了这首歌！</string>
 +    <string name="CopyPhoto">复制照片</string>
 +    <string name="PhotoCopied">照片已复制</string>
 +    <string name="MargyUnlike">从喜欢中移除</string>
@@ -52698,7 +52698,7 @@ index 00000000..678011b1
 +    <string name="MargyStateNone">未设置</string>
 +    <string name="MargyBannerSet">已设置,点按更换</string>
 +    <string name="MargyOwnNothing">没有横幅和渐变</string>
-+    <string name="MargyOwnAbout">所有使用 Margy Gram 的人都能看到。通过 @margy_robot 用你自己的账号设置。</string>
++    <string name="MargyOwnAbout">所有使用 SbaGram 的人都能看到。通过 @margy_robot 用你自己的账号设置。</string>
 +    <string name="MargyPreviewIn">新颜色怎么样?</string>
 +    <string name="MargyPreviewOut">这是我壁纸的颜色</string>
 +    <string name="MargyPreviewAnd">和</string>
@@ -52724,7 +52724,7 @@ index 00000000..678011b1
 +    <string name="MargyPluginHooks">修改应用本身的方法</string>
 +    <string name="MargyPluginWarn">权限由作者填写,应用不做检查。代码是公开的,可以阅读。</string>
 +    <string name="MargyPluginCode">代码</string>
-+    <string name="MargySecAbout">关于 Margy Gram</string>
++    <string name="MargySecAbout">关于 SbaGram</string>
 +    <string name="MargySecLookShort">Material You、字体、输入框、样式</string>
 +    <string name="MargySecChatsShort">文件夹、音乐、礼物</string>
 +    <string name="MargySecProfileShort">横幅、渐变、留言墙、徽章</string>
@@ -52765,7 +52765,7 @@ index 00000000..678011b1
 +    <string name="MargeletProxy">内置代理</string>
 +    <string name="MargeletProxyAbout">把连接包进通往 Telegram 自家数据中心的 WebSocket 里。没有第三方服务器：流量还是去原来的地方，变的只是外面那层包装。</string>
 +    <string name="MargeletProxyDontAsk">不再询问</string>
-+    <string name="MargeletProxyOffer">连接一直没建立，而手机说你在俄罗斯。Margy Gram 有一个内置代理：它把连接包进通往 Telegram 自家数据中心的 WebSocket 里，不经过任何第三方服务器。要打开吗？</string>
++    <string name="MargeletProxyOffer">连接一直没建立，而手机说你在俄罗斯。SbaGram 有一个内置代理：它把连接包进通往 Telegram 自家数据中心的 WebSocket 里，不经过任何第三方服务器。要打开吗？</string>
 +    <string name="MargeletProxyOfferTitle">Telegram 连不上</string>
 +    <string name="MargeletProxyTurnOn">打开</string>
 +    <string name="MargeletWall">留言墙</string>
@@ -52785,8 +52785,8 @@ index 00000000..678011b1
 +    <string name="MargeletBannerHeader">横幅</string>
 +    <string name="MargeletBannerPick">选择图片</string>
 +    <string name="MargeletBannerRemove">移除横幅</string>
-+    <string name="MargeletBannerAbout">头像后面的图片。装了 Margy Gram 的人都能看到；其他人那里什么也不变。</string>
-+    <string name="MargeletBannerWarn">图片会发到公开群组 @margy_underground。那里任何人都能看到，包括没装 Margy Gram 的人。你可以自己在群里把它删掉。</string>
++    <string name="MargeletBannerAbout">头像后面的图片。装了 SbaGram 的人都能看到；其他人那里什么也不变。</string>
++    <string name="MargeletBannerWarn">图片会发到公开群组 @margy_underground。那里任何人都能看到，包括没装 SbaGram 的人。你可以自己在群里把它删掉。</string>
 +    <string name="MargeletBannerShow">显示别人的横幅</string>
 +    <string name="MargeletGradientHeader">个人资料渐变</string>
 +    <string name="MargeletGradientPick">挑一组渐变</string>
@@ -52803,7 +52803,7 @@ index 00000000..678011b1
 +    <string name="MargeletGroupUnreachable">没能连上那个群组。等网络恢复了再试。</string>
 +    <string name="MargeletWallOpenMine">我的留言墙</string>
 +    <string name="MargeletWallMine">我</string>
-+    <string name="MargeletSchemeUnknown">Margy Gram 里没有这个页面：%1$s</string>
++    <string name="MargeletSchemeUnknown">SbaGram 里没有这个页面：%1$s</string>
 +    <string name="MargeletWallAbout">墙上放的是别人写下的关于这个人的内容。墙的主人无法删除写在上面的东西——这正是重点，也正因如此，留言墙才能对付骗子。任何人都能写，所以也请看看那些表态。</string>
 +    <string name="MargeletProfileGroup">这些都存在哪里</string>
 +    <string name="MargeletProfileGroupAbout">横幅和留言墙都是这个公开群组里的普通消息。我们没有自己的服务器：每条消息都由 Telegram 署名，所以没人能以你的名义发横幅或留言。</string>
@@ -52886,10 +52886,10 @@ index 00000000..678011b1
 +    <string name="MargeletBadgeChannelAbout">唯一的官方 Margy Gram 频道。</string>
 +    <string name="MargeletBadgeForumTitle">Margy Gram 论坛</string>
 +    <string name="MargeletBadgeForumAbout">唯一的官方 Margy Gram 论坛。</string>
-+    <string name="MargeletBadgeRow">Margy Gram 徽章</string>
-+    <string name="MargeletBadgeCatTitle">一只进了 Margy Gram 的猫</string>
++    <string name="MargeletBadgeRow">SbaGram 徽章</string>
++    <string name="MargeletBadgeCatTitle">一只进了 SbaGram 的猫</string>
 +    <string name="MargeletBadgeCatAbout">这个人的猫住在应用里。</string>
-+    <string name="MargeletBadges">Margy Gram 徽章</string>
++    <string name="MargeletBadges">SbaGram 徽章</string>
 +    <string name="MargeletBadgesAbout">资料页和聊天列表里名字旁边的徽章。</string>
 +    <string name="MargeletCatFrom">%1$s 的猫</string>
 +    <string name="MargeletMarkupSize">字号</string>
@@ -52904,13 +52904,13 @@ index 00000000..678011b1
 +    <string name="MargeletMarkdownInfo">发送时哪些写法会变成格式</string>
 +    <string name="MargeletMarkdownQuote">引用</string>
 +    <string name="MargeletMarkdownQuoteCollapsed">折叠的引用</string>
-+    <string name="MargeletMarkdownAbout">关掉的那一种会照你打的原样留在文本里。\n\n下划线和引用的简写是本分支自己的，但格式本身是真的，会发到服务器：所有人都看得见，不只是 Margy Gram。</string>
++    <string name="MargeletMarkdownAbout">关掉的那一种会照你打的原样留在文本里。\n\n下划线和引用的简写是本分支自己的，但格式本身是真的，会发到服务器：所有人都看得见，不只是 SbaGram。</string>
 +    <string name="MargeletBadgeGallery">所有徽章</string>
 +    <string name="MargeletBadgeGalleryInfo">看看都有些什么</string>
 +    <string name="MargeletFreeEmoji">没有会员也能用会员表情</string>
-+    <string name="MargeletFreeEmojiAbout">把付费表情放进你的消息。只有 Margy Gram 会显示它们：服务器不接受非会员账号的这个标记，其他人看到的是替代字符。</string>
++    <string name="MargeletFreeEmojiAbout">把付费表情放进你的消息。只有 SbaGram 会显示它们：服务器不接受非会员账号的这个标记，其他人看到的是替代字符。</string>
 +    <string name="MargeletEmojiWarnTitle">会员表情</string>
-+    <string name="MargeletEmojiWarnText">这不会给你会员。只有 Margy Gram 会显示这些表情，别人看到的是普通的替代字符。</string>
++    <string name="MargeletEmojiWarnText">这不会给你会员。只有 SbaGram 会显示这些表情，别人看到的是普通的替代字符。</string>
 +    <string name="MargeletMarkup">格式</string>
 +    <string name="MargeletMarkupInfo">本分支的文本格式</string>
 +    <string name="MargeletMarkupAbout">别人的消息里显示哪些。发送始终允许。</string>
@@ -52920,9 +52920,9 @@ index 00000000..678011b1
 +    <string name="MargeletCopyFormatted">带格式复制</string>
 +    <string name="MargeletCopyFormattedAbout">消息菜单里的一项。普通复制给的是纯文本，这个会保留粗体、斜体、链接和我们自己的格式。</string>
 +    <string name="MargeletAboutTitle">这是什么</string>
-+    <string name="MargeletAboutText">Margy Gram 是 @narezany 制作的 Telegram 分支:Material You、自定义文字样式、音乐标签、主播模式、插件、资料横幅、渐变和徽章。\n\n还有:千万别点主屏幕上的标题,也千万别狂点「聊天」按钮。</string>
++    <string name="MargeletAboutText">SbaGram 是基于 Margy Gram 的 Telegram 客户端:Material You、自定义文字样式、音乐标签、主播模式、插件、资料横幅、渐变和徽章。\n\n还有:千万别点主屏幕上的标题,也千万别狂点「聊天」按钮。</string>
 +    <string name="MargeletMarkupWarnTitle">自有格式</string>
-+    <string name="MargeletMarkupWarnText">只有安装了 Margy Gram 的人能看到这种格式。其他人收到的是普通文本，没有彩虹、字号等效果。</string>
++    <string name="MargeletMarkupWarnText">只有安装了 SbaGram 的人能看到这种格式。其他人收到的是普通文本，没有彩虹、字号等效果。</string>
 +    <string name="MargeletDonate">捐赠</string>
 +    <string name="MargeletDonateInfo">如果想支持这个分支</string>
 +    <string name="MargeletDonateYoomoney">YooMoney</string>
@@ -52962,8 +52962,8 @@ index 00000000..678011b1
 +    <string name="MargeletPluginAlreadyRestart">已在运行的那一份会继续运行，直到应用重启。</string>
 +    <string name="MargeletPluginUpdateOk">替换</string>
 +    <string name="MargeletPluginInstallAndRun">安装并启用</string>
-+    <string name="MargeletPluginTooOld">该插件需要 Margy Gram %1$s 或更新版本，你的是 %2$s。</string>
-+    <string name="MargeletPluginsRestart">重启 Margy Gram</string>
++    <string name="MargeletPluginTooOld">该插件需要 SbaGram %1$s 或更新版本，你的是 %2$s。</string>
++    <string name="MargeletPluginsRestart">重启 SbaGram</string>
 +    <string name="MargeletHooks">方法钩子（实验性）</string>
 +    <string name="MargeletHooksAbout">让插件像 Xposed 模块那样替换应用自身的方法。有问题的钩子会让应用一启动就崩溃。</string>
 +    <string name="MargeletHooksWarn">插件将能够替换应用的任何方法。有问题的钩子可能让应用一启动就崩溃——那时你没有地方去关掉它，因为设置就在这个应用里面。\n\n有一道保险：如果带钩子的那次启动没能活到最后，下一次就会不带钩子启动并告诉你。但保险是网，不是承诺。\n\n应用现在会重启。</string>
@@ -53019,8 +53019,8 @@ index db9de755..12c85e3c 100644
  <resources>
 -    <string name="AppName">Telegram</string>
 -    <string name="AppNameBeta">Telegram Beta</string>
-+    <string name="AppName">Margy Gram</string>
-+    <string name="AppNameBeta">Margy Gram</string>
++    <string name="AppName">SbaGram</string>
++    <string name="AppNameBeta">SbaGram</string>
      <string name="LanguageName">English</string>
      <string name="English">English</string>
      <string name="LanguageNameInEnglish">English</string>
@@ -53043,19 +53043,19 @@ index db9de755..12c85e3c 100644
 +    <string name="MargeletUpdatesInfo">How often to look for a new version</string>
 +    <string name="MargeletUpdatesHeader">Check for updates and badges</string>
 +    <string name="MargeletUpdatesOff">Never</string>
-+    <string name="MargeletUpdatesAbout">Margy Gram checks for a new version and badges. An update shows up as a bar under the chats, nothing installs by itself.</string>
++    <string name="MargeletUpdatesAbout">SbaGram checks for a new version and badges. An update shows up as a bar under the chats, nothing installs by itself.</string>
 +    <string name="MargeletUpdatesNow">Check now</string>
 +    <string name="MargeletVersionLabel">Version %1$s</string>
-+    <string name="MargeletExteraAbout">«%1$s» is written for exteraGram. Margy Gram can take it in: the Python is the same one, in the same Telegram, so the file goes over almost as it is.</string>
++    <string name="MargeletExteraAbout">«%1$s» is written for exteraGram. SbaGram can take it in: the Python is the same one, in the same Telegram, so the file goes over almost as it is.</string>
 +    <string name="MargeletExteraConvert">Take it in</string>
 +    <string name="MargeletExteraMissing">What will not work here:</string>
 +    <string name="MargeletExteraTitle">A plugin from exteraGram</string>
-+    <string name="MargeletExteraUnknownModule">module %1$s — Margy Gram does not have it</string>
++    <string name="MargeletExteraUnknownModule">module %1$s — SbaGram does not have it</string>
 +    <string name="MargeletHideAllChats">Hide the “All chats” folder</string>
 +    <string name="MargeletHideAllChatsAbout">The tab at the top of the chat list. Hidden only while you have other folders — otherwise there would be no tabs left at all.</string>
 +    <string name="MargyMaterialYou">Material You</string>
 +    <string name="MargyMaterialYouAbout">Colors from your phone wallpaper, rounded cards, wavy loading and Material 3 switches. Turn it off to get the regular Telegram themes back.</string>
-+    <string name="MargyMaterialYouAboutOld">Mint Margy Gram colors (wallpaper colors need Android 12), rounded cards, wavy loading and Material 3 switches. Turn it off to get the regular Telegram themes back.</string>
++    <string name="MargyMaterialYouAboutOld">Mint SbaGram colors (wallpaper colors need Android 12), rounded cards, wavy loading and Material 3 switches. Turn it off to get the regular Telegram themes back.</string>
 +    <string name="MargyUploadingToProfile">Uploading the track to your profile…</string>
 +    <string name="MargyUploadFailed">Could not upload the track</string>
 +    <string name="MargyTilcayoTitle">Tilcayos nearby</string>
@@ -53157,7 +53157,7 @@ index db9de755..12c85e3c 100644
 +    <string name="MargyStreakLeft_few">%1$d days</string>
 +    <string name="MargyStreakLeft_many">%1$d days</string>
 +    <string name="MargyStreakLeft_other">%1$d days</string>
-+    <string name="MargySentCaption">Sent this track with the Margy Gram player!</string>
++    <string name="MargySentCaption">Sent this track with the SbaGram player!</string>
 +    <string name="CopyPhoto">Copy photo</string>
 +    <string name="PhotoCopied">Photo copied</string>
 +    <string name="MargyUnlike">Remove from Liked</string>
@@ -53302,7 +53302,7 @@ index db9de755..12c85e3c 100644
 +    <string name="MargyStateNone">Not set</string>
 +    <string name="MargyBannerSet">Set, tap to change</string>
 +    <string name="MargyOwnNothing">No banner and no gradient</string>
-+    <string name="MargyOwnAbout">Everyone with Margy Gram sees it. Set through @margy_robot from your own account.</string>
++    <string name="MargyOwnAbout">Everyone with SbaGram sees it. Set through @margy_robot from your own account.</string>
 +    <string name="MargyPreviewIn">How do you like the new colors?</string>
 +    <string name="MargyPreviewOut">These are my wallpaper colors</string>
 +    <string name="MargyPreviewAnd">and</string>
@@ -53328,7 +53328,7 @@ index db9de755..12c85e3c 100644
 +    <string name="MargyPluginHooks">Changes the app\'s own methods</string>
 +    <string name="MargyPluginWarn">Permissions are what the author says, the app does not check them. The code is open, you can read it.</string>
 +    <string name="MargyPluginCode">Code</string>
-+    <string name="MargySecAbout">About Margy Gram</string>
++    <string name="MargySecAbout">About SbaGram</string>
 +    <string name="MargySecLookShort">Material You, font, input field, styling</string>
 +    <string name="MargySecChatsShort">Folders, music, gifts</string>
 +    <string name="MargySecProfileShort">Banner, gradient, wall, badges</string>
@@ -53369,7 +53369,7 @@ index db9de755..12c85e3c 100644
 +    <string name="MargeletProxy">Built-in proxy</string>
 +    <string name="MargeletProxyAbout">The connection goes through a WebSocket to Telegram\'s own servers.</string>
 +    <string name="MargeletProxyDontAsk">Do not ask again</string>
-+    <string name="MargeletProxyOffer">The connection is not coming up, and your phone says you are in Russia. Margy Gram has a built-in proxy: it wraps the connection in a WebSocket to Telegram\'s own data centres, without any third-party servers. Turn it on?</string>
++    <string name="MargeletProxyOffer">The connection is not coming up, and your phone says you are in Russia. SbaGram has a built-in proxy: it wraps the connection in a WebSocket to Telegram\'s own data centres, without any third-party servers. Turn it on?</string>
 +    <string name="MargeletProxyOfferTitle">Telegram is not connecting</string>
 +    <string name="MargeletProxyTurnOn">Turn on</string>
 +    <string name="MargeletWall">Wall</string>
@@ -53389,8 +53389,8 @@ index db9de755..12c85e3c 100644
 +    <string name="MargeletBannerHeader">Banner</string>
 +    <string name="MargeletBannerPick">Choose an image</string>
 +    <string name="MargeletBannerRemove">Remove the banner</string>
-+    <string name="MargeletBannerAbout">A picture behind your avatar. Everyone with Margy Gram sees it.</string>
-+    <string name="MargeletBannerWarn">The picture goes into the public group @margy_underground. Anyone can see it there, including people without Margy Gram. You can delete it yourself, in the group.</string>
++    <string name="MargeletBannerAbout">A picture behind your avatar. Everyone with SbaGram sees it.</string>
++    <string name="MargeletBannerWarn">The picture goes into the public group @margy_underground. Anyone can see it there, including people without SbaGram. You can delete it yourself, in the group.</string>
 +    <string name="MargeletBannerShow">Show other people’s banners</string>
 +    <string name="MargeletGradientHeader">Profile gradient</string>
 +    <string name="MargeletGradientPick">Pick a gradient</string>
@@ -53400,14 +53400,14 @@ index db9de755..12c85e3c 100644
 +    <string name="MargeletGradientRemoved">Gradient removed</string>
 +    <string name="MargeletGradientNone">You had no gradient</string>
 +    <string name="MargeletGradientShow">Show other people\u0027s gradients</string>
-+    <string name="MargeletGradientAbout">Two colors for your profile header and buttons. Everyone with Margy Gram sees them.</string>
++    <string name="MargeletGradientAbout">Two colors for your profile header and buttons. Everyone with SbaGram sees them.</string>
 +    <string name="MargeletBannerSaved">Banner set</string>
 +    <string name="MargeletBannerRemoved">Banner removed</string>
 +    <string name="MargeletBannerNone">There was no banner to remove.</string>
 +    <string name="MargeletGroupUnreachable">Could not reach the group. Try again when the connection is back.</string>
 +    <string name="MargeletWallOpenMine">My wall</string>
 +    <string name="MargeletWallMine">me</string>
-+    <string name="MargeletSchemeUnknown">No such Margy Gram tab: %1$s</string>
++    <string name="MargeletSchemeUnknown">No such SbaGram tab: %1$s</string>
 +    <string name="MargeletWallAbout">What others wrote about a person. The owner cannot remove it.</string>
 +    <string name="MargeletProfileGroup">Where all of it lives</string>
 +    <string name="MargeletProfileGroupAbout">Banners and walls are messages in a public group. Telegram signs them, so nobody can fake yours.</string>
@@ -53490,10 +53490,10 @@ index db9de755..12c85e3c 100644
 +    <string name="MargeletBadgeChannelAbout">The one official Margy Gram channel.</string>
 +    <string name="MargeletBadgeForumTitle">Margy Gram forum</string>
 +    <string name="MargeletBadgeForumAbout">The one official Margy Gram forum.</string>
-+    <string name="MargeletBadgeRow">Margy Gram badge</string>
-+    <string name="MargeletBadgeCatTitle">A cat in Margy Gram</string>
++    <string name="MargeletBadgeRow">SbaGram badge</string>
++    <string name="MargeletBadgeCatTitle">A cat in SbaGram</string>
 +    <string name="MargeletBadgeCatAbout">This person\u0027s cat lives in the app.</string>
-+    <string name="MargeletBadges">Margy Gram badges</string>
++    <string name="MargeletBadges">SbaGram badges</string>
 +    <string name="MargeletBadgesAbout">Badges next to names in profiles and in the chat list.</string>
 +    <string name="MargeletCatFrom">Cat from %1$s</string>
 +    <string name="MargeletMarkupSize">Size</string>
@@ -53512,9 +53512,9 @@ index db9de755..12c85e3c 100644
 +    <string name="MargeletBadgeGallery">All badges</string>
 +    <string name="MargeletBadgeGalleryInfo">See what there is</string>
 +    <string name="MargeletFreeEmoji">Premium emoji without Premium</string>
-+    <string name="MargeletFreeEmojiAbout">Only Margy Gram shows them, everyone else gets a regular emoji.</string>
++    <string name="MargeletFreeEmojiAbout">Only SbaGram shows them, everyone else gets a regular emoji.</string>
 +    <string name="MargeletEmojiWarnTitle">Premium emoji</string>
-+    <string name="MargeletEmojiWarnText">This does not give you Premium. Only Margy Gram will show the emoji, everyone else gets the plain fallback character.</string>
++    <string name="MargeletEmojiWarnText">This does not give you Premium. Only SbaGram will show the emoji, everyone else gets the plain fallback character.</string>
 +    <string name="MargeletMarkup">Formatting</string>
 +    <string name="MargeletMarkupInfo">Text formatting of the fork</string>
 +    <string name="MargeletMarkupAbout">What to show in other people\'s messages. You can always send it.</string>
@@ -53524,15 +53524,15 @@ index db9de755..12c85e3c 100644
 +    <string name="MargeletCopyFormatted">Copy with formatting</string>
 +    <string name="MargeletCopyFormattedAbout">An item in the message menu. A plain copy gives bare text, this one keeps bold, italics, links and our own formatting.</string>
 +    <string name="MargeletAboutTitle">What this is</string>
-+    <string name="MargeletAboutText">Margy Gram is a Telegram fork by @narezany: Material You, its own text styling, music tags, streamer mode, plugins, profile banners, gradients and badges.\n\nAnd yes: never tap the title on the main screen, and never hammer the Chats button.</string>
++    <string name="MargeletAboutText">SbaGram is a Telegram client based on Margy Gram: Material You, its own text styling, music tags, streamer mode, plugins, profile banners, gradients and badges.\n\nAnd yes: never tap the title on the main screen, and never hammer the Chats button.</string>
 +    <string name="MargeletMarkupWarnTitle">Custom formatting</string>
-+    <string name="MargeletMarkupWarnText">Only people with Margy Gram see this formatting. Everyone else gets the message as plain text, without the rainbow, size and the rest.</string>
++    <string name="MargeletMarkupWarnText">Only people with SbaGram see this formatting. Everyone else gets the message as plain text, without the rainbow, size and the rest.</string>
 +    <string name="MargeletDonate">Donate</string>
 +    <string name="MargeletDonateInfo">If you feel like supporting the fork</string>
 +    <string name="MargeletDonateYoomoney">YooMoney</string>
 +    <string name="MargeletDonateRoblox">Roblox, in Robux</string>
 +    <string name="MargeletDonateGift">A gift in Telegram</string>
-+    <string name="MargeletDonateAbout">Tap to copy. Margy Gram has no paid features.</string>
++    <string name="MargeletDonateAbout">Tap to copy. SbaGram has no paid features.</string>
 +    <string name="MargeletDonateCopied">Copied</string>
 +    <string name="MargeletSeizure">Seizure</string>
 +    <string name="MargeletSeizureWarning">Warning</string>
@@ -53566,8 +53566,8 @@ index db9de755..12c85e3c 100644
 +    <string name="MargeletPluginAlreadyRestart">The version already running keeps running until the app is restarted.</string>
 +    <string name="MargeletPluginUpdateOk">Replace</string>
 +    <string name="MargeletPluginInstallAndRun">Install and run</string>
-+    <string name="MargeletPluginTooOld">This plugin needs Margy Gram %1$s or newer. You have %2$s.</string>
-+    <string name="MargeletPluginsRestart">Restart Margy Gram</string>
++    <string name="MargeletPluginTooOld">This plugin needs SbaGram %1$s or newer. You have %2$s.</string>
++    <string name="MargeletPluginsRestart">Restart SbaGram</string>
 +    <string name="MargeletHooks">Method hooks (experimental)</string>
 +    <string name="MargeletHooksAbout">Plugins can replace app methods, like Xposed. A bad hook crashes the app at launch.</string>
 +    <string name="MargeletHooksWarn">A plugin will be able to replace any method of the app. A bad hook can crash the app right at startup — and then there is nowhere to turn it off, because the settings are inside that app.\n\nThere is a guard: if a launch with hooks does not survive, the next one starts without them and says so. But the guard is a net, not a promise.\n\nThe app will restart now.</string>
@@ -68961,3 +68961,52 @@ index 4a5efa19..b6cd53df 100644
  IS_PRIVATE=false
  RELEASE_KEY_PASSWORD=android
  RELEASE_KEY_ALIAS=androidkey
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
+index de2413c..ac50d2d 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
+@@ -2835,6 +2835,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
+ 
+         @Override
+         public void onCancelPressed() {
++            phoneRequestGeneration++;
+             nextPressed = false;
+         }
+ 
+@@ -3179,7 +3180,12 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
+             phoneInputData.phoneNumber = "+" + codeField.getText() + " " + phoneField.getText();
+             phoneInputData.country = currentCountry;
+             phoneInputData.patterns = phoneFormatMap.get(codeField.getText().toString());
++            final int generation = ++phoneRequestGeneration;
+             int reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
++                if (generation != phoneRequestGeneration) {
++                    return;
++                }
++                phoneRequestGeneration++;
+                 nextPressed = false;
+                 if (error == null) {
+                     if (response instanceof TLRPC.TL_auth_sentCodeSuccess) {
+@@ -3245,8 +3251,23 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
+                 }
+             }), ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagWithoutLogin | ConnectionsManager.RequestFlagTryDifferentDc | ConnectionsManager.RequestFlagEnableUnauthorized);
+             needShowProgress(reqId);
++            if (activityMode == MODE_LOGIN) {
++                AndroidUtilities.runOnUIThread(() -> {
++                    if (generation != phoneRequestGeneration || progressRequestId != reqId) {
++                        return;
++                    }
++                    onCancelPressed();
++                    needHideProgress(true);
++                    if (currentViewNum == VIEW_PHONE_INPUT && getParentActivity() != null) {
++                        needShowAlert(getString(R.string.RestorePasswordNoEmailTitle),
++                                getString(R.string.MargyOnlineErrorNetwork));
++                    }
++                }, 30_000);
++            }
+         }
+ 
++        private int phoneRequestGeneration;
++
+         private boolean numberFilled;
+         public void fillNumber() {
+             if (numberFilled || activityMode != MODE_LOGIN) {
