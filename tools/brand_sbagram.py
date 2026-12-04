@@ -24,11 +24,12 @@ for module in ("TMessagesProj", "TMessagesProj_AppStandalone"):
             strings.write_text(updated)
 
 res = checkout / "TMessagesProj_AppStandalone/src/main/res"
-for manifest in (checkout / "TMessagesProj_AppStandalone/src").rglob("AndroidManifest.xml"):
-    original = manifest.read_text()
-    updated = original.replace("@mipmap/ic_launcher_sa", "@drawable/sbagram_launcher")
-    if updated != original:
-        manifest.write_text(updated)
+manifest = checkout / "TMessagesProj/config/release/AndroidManifest_standalone.xml"
+original = manifest.read_text()
+launcher = '"@mipmap/ic_launcher_sa"'
+if launcher not in original:
+    raise ValueError(f"Expected the standalone launcher icon in {manifest}")
+manifest.write_text(original.replace(launcher, '"@drawable/sbagram_launcher"'))
 drawable = res / "drawable-nodpi"
 drawable.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(root / "assets/sbagram-icon.png", drawable / "sbagram_launcher.png")
