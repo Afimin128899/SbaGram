@@ -92,7 +92,16 @@ jobs:
             fi
           } > telegram/local.properties
           trap 'rm -f "$keystore" telegram/local.properties' EXIT
-          (cd telegram && bash ./gradlew --no-daemon :TMessagesProj_AppStandalone:assembleAfatStandalone)
+          build_log="$RUNNER_TEMP/sbagram-gradle.log"
+          for attempt in 1 2 3; do
+            if (cd telegram && bash ./gradlew --no-daemon :TMessagesProj_AppStandalone:assembleAfatStandalone) 2>&1 | tee "$build_log"; then
+              break
+            fi
+            if [[ "$attempt" -eq 3 ]] || ! grep -Fq 'status code 429' "$build_log"; then
+              exit 1
+            fi
+            sleep "$((attempt * 30))"
+          done
           mapfile -t apks < <(find telegram/TMessagesProj_AppStandalone/build/outputs/apk/afat/standalone -name '*.apk' -type f)
           [[ "${#apks[@]}" -eq 1 ]]
           mkdir -p dist
