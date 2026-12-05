@@ -2,6 +2,7 @@
 mod android;
 
 pub mod deep_link;
+pub mod accounts;
 pub mod login;
 pub mod rich_text;
 

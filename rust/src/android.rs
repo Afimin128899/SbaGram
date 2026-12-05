@@ -187,3 +187,18 @@ fn clipboard<'local>(
     env.set_object_array_element(&array, 1, html).ok()?;
     Some(array)
 }
+
+#[no_mangle]
+pub extern "system" fn Java_org_telegram_margelet_MargeletRust_firstFreeAccountNative(
+    mut env: JNIEnv<'_>,
+    _class: JClass<'_>,
+    activated: jni::objects::JBooleanArray<'_>,
+) -> jint {
+    let Ok(count) = env.get_array_length(&activated) else { return -1 };
+    let mut values = vec![0; count as usize];
+    if env.get_boolean_array_region(&activated, 0, &mut values).is_err() {
+        return -1;
+    }
+    let used: Vec<bool> = values.into_iter().map(|value| value != 0).collect();
+    crate::accounts::first_available(&used).map_or(-1, |index| index as jint)
+}

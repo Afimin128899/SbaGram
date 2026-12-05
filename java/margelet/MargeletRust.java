@@ -134,6 +134,22 @@ public final class MargeletRust {
     }
 
     private static native String[] clipboardNative(String text, int[] spans, String[] links, int enabledStyles);
+    public static int firstFreeAccount(boolean[] activated) {
+        if (LOADED) {
+            try {
+                return firstFreeAccountNative(activated);
+            } catch (UnsatisfiedLinkError ignored) {
+            }
+        }
+        for (int account = 0; account < activated.length; account++) {
+            if (!activated[account]) {
+                return account;
+            }
+        }
+        return -1;
+    }
+
+    private static native int firstFreeAccountNative(boolean[] activated);
     private static native String[] routeNative(String url);
     private static native int startLoginNative(int previous);
     private static native int finishLoginNative(int state, int attempt);

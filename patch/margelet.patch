@@ -12603,10 +12603,10 @@ index 00000000..c1817153
 +}
 diff --git a/TMessagesProj/src/main/java/org/telegram/margelet/MargeletRust.java b/TMessagesProj/src/main/java/org/telegram/margelet/MargeletRust.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..2da325afe8e6d7692efa491d647b7e6eacde3c2e
+index 0000000000000000000000000000000000000000..5478bb36a370eeb08911271afb156e99253fee63
 --- /dev/null
 +++ b/TMessagesProj/src/main/java/org/telegram/margelet/MargeletRust.java
-@@ -0,0 +1,144 @@
+@@ -0,0 +1,160 @@
 +package org.telegram.margelet;
 +
 +import androidx.annotation.Keep;
@@ -12743,6 +12743,22 @@ index 0000000000000000000000000000000000000000..2da325afe8e6d7692efa491d647b7e6e
 +    }
 +
 +    private static native String[] clipboardNative(String text, int[] spans, String[] links, int enabledStyles);
++    public static int firstFreeAccount(boolean[] activated) {
++        if (LOADED) {
++            try {
++                return firstFreeAccountNative(activated);
++            } catch (UnsatisfiedLinkError ignored) {
++            }
++        }
++        for (int account = 0; account < activated.length; account++) {
++            if (!activated[account]) {
++                return account;
++            }
++        }
++        return -1;
++    }
++
++    private static native int firstFreeAccountNative(boolean[] activated);
 +    private static native String[] routeNative(String url);
 +    private static native int startLoginNative(int previous);
 +    private static native int finishLoginNative(int state, int attempt);
@@ -19783,10 +19799,47 @@ index efa8e295..2fdd3340 100644
              Intent intent = new Intent(Intent.ACTION_VIEW);
              intent.setFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
-index 5405be7f..ab39f486 100644
+index 5405be7..5ddd945 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
-@@ -293,6 +293,13 @@ public class ApplicationLoader extends Application {
+@@ -214,6 +214,9 @@ public class ApplicationLoader extends Application {
+ 
+                     boolean isSlow = isConnectionSlow();
+                     for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
++                        if (a != 0 && !UserConfig.getInstance(a).isClientActivated()) {
++                            continue;
++                        }
+                         ConnectionsManager.getInstance(a).checkConnection();
+                         FileLoader.getInstance(a).onNetworkChanged(isSlow);
+                     }
+@@ -246,8 +249,13 @@ public class ApplicationLoader extends Application {
+ 
+         SharedConfig.loadConfig();
+         SharedPrefsHelper.init(applicationContext);
+-        for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) { //TODO improve account
++        for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
+             UserConfig.getInstance(a).loadConfig();
++        }
++        for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
++            if (a != 0 && !UserConfig.getInstance(a).isClientActivated()) {
++                continue;
++            }
+             MessagesController.getInstance(a);
+             if (a == 0) {
+                 SharedConfig.pushStringStatus = "__FIREBASE_GENERATING_SINCE_" + ConnectionsManager.getInstance(a).getCurrentTime() + "__";
+@@ -268,7 +276,10 @@ public class ApplicationLoader extends Application {
+         }
+ 
+         MediaController.getInstance();
+-        for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) { //TODO improve account
++        for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
++            if (a != 0 && !UserConfig.getInstance(a).isClientActivated()) {
++                continue;
++            }
+             ContactsController.getInstance(a).checkAppAccount();
+             DownloadController.getInstance(a);
+         }
+@@ -293,6 +304,13 @@ public class ApplicationLoader extends Application {
          // AndroidUtilities must be initialized before FileLog
          final String helloWorld = AndroidUtilities.getHelloWorld();
  
@@ -19800,7 +19853,7 @@ index 5405be7f..ab39f486 100644
          if (BuildVars.LOGS_ENABLED) {
              FileLog.d(helloWorld);
              FileLog.d("app start time = " + (startTime = SystemClock.elapsedRealtime()));
-@@ -354,6 +361,16 @@ public class ApplicationLoader extends Application {
+@@ -354,6 +372,16 @@ public class ApplicationLoader extends Application {
  
          LauncherIconController.tryFixLauncherIconIfNeeded();
          ProxyRotationController.init();
@@ -23939,7 +23992,7 @@ index 49bf8215..e9b242a0 100644
          public final String key;
          public final int background;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-index 8f1a10be..2b70b30c 100644
+index 8f1a10b..1ec331a 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 @@ -90,11 +90,13 @@ import me.vkryl.android.animator.FactorAnimator;
@@ -24045,7 +24098,33 @@ index 8f1a10be..2b70b30c 100644
          selectTab(viewPager.getCurrentPosition(), false);
  
          iBlur3SourceColor.setColor(getThemedColor(Theme.key_windowBackgroundWhite));
-@@ -740,6 +787,10 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -624,23 +671,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+         ItemOptions o = ItemOptions.makeOptions(this, button);
+         if (UserConfig.getActivatedAccountsCount() < UserConfig.MAX_ACCOUNT_COUNT) {
+             o.add(R.drawable.msg_addbot, getString(R.string.AddAccount), () -> {
+-                int freeAccounts = 0;
+-                Integer availableAccount = null;
+-                for (int a = UserConfig.MAX_ACCOUNT_COUNT - 1; a >= 0; a--) {
+-                    if (!UserConfig.getInstance(a).isClientActivated()) {
+-                        freeAccounts++;
+-                        if (availableAccount == null) {
+-                            availableAccount = a;
+-                        }
+-                    }
+-                }
+-                if (!UserConfig.hasPremiumOnAccounts()) {
+-                    freeAccounts -= (UserConfig.MAX_ACCOUNT_COUNT - UserConfig.MAX_ACCOUNT_DEFAULT_COUNT);
+-                }
+-                if (freeAccounts > 0 && availableAccount != null) {
++                final int availableAccount = UserConfig.getAvailableAccount();
++                if (availableAccount >= 0) {
+                     presentFragment(new LoginActivity(availableAccount));
+-                } else if (!UserConfig.hasPremiumOnAccounts()) {
+-                    showDialog(new LimitReachedBottomSheet(this, getContext(), TYPE_ACCOUNTS, currentAccount, null));
+                 }
+             });
+         }
+@@ -740,6 +773,10 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
              if (currentPosition != POSITION_PROFILE) {
                  dropFragmentAtPosition(POSITION_PROFILE);
              }
@@ -24056,7 +24135,7 @@ index 8f1a10be..2b70b30c 100644
              if (pendingFolderId != null && currentPosition == POSITION_CHATS && dialogsActivity != null) {
                  dialogsActivity.scrollToFolder(pendingFolderId);
                  pendingFolderId = null;
-@@ -829,6 +880,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -829,6 +866,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
              dialogsActivity = new DialogsActivity(args);
              dialogsActivity.setMainTabsActivityController(new MainTabsActivityControllerImpl());
              return dialogsActivity;
@@ -24065,7 +24144,7 @@ index 8f1a10be..2b70b30c 100644
          } else if (position == POSITION_PROFILE) {
              Bundle args = new Bundle();
              args.putLong("user_id", UserConfig.getInstance(currentAccount).getClientUserId());
-@@ -853,6 +906,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -853,6 +892,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
              GlassTabView tab = tabs[a];
              tab.setSelected(indexToPosition(a) == position, animated);
          }
@@ -24075,7 +24154,7 @@ index 8f1a10be..2b70b30c 100644
      }
  
      public void setGestureSelectedOverride(float animatedPosition, boolean allow) {
-@@ -861,6 +917,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -861,6 +903,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
              final float visibility = Math.max(0, 1f - Math.abs(position - animatedPosition));
              tabs[index].setGestureSelectedOverride(visibility, allow);
          }
@@ -24085,7 +24164,7 @@ index 8f1a10be..2b70b30c 100644
          tabsView.invalidate();
      }
  
-@@ -892,6 +951,13 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -892,6 +937,13 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
      }
  
      private boolean canScrollInternal(MotionEvent ev, boolean forward) {
@@ -24099,7 +24178,7 @@ index 8f1a10be..2b70b30c 100644
          final BaseFragment fragment = getCurrentVisibleFragment();
          if (fragment instanceof TabFragmentDelegate) {
              final TabFragmentDelegate delegate = (TabFragmentDelegate) fragment;
-@@ -1229,6 +1295,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -1229,6 +1281,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
                  tabView.updateColorsLottie();
              }
          }
@@ -69160,3 +69239,211 @@ index de2413c..c0ace63 100644
          private boolean numberFilled;
          public void fillNumber() {
              if (numberFilled || activityMode != MODE_LOGIN) {
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java b/TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java
+index 0f79e44..8258d25 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java
+@@ -24,8 +24,8 @@ import java.util.Arrays;
+ public class UserConfig extends BaseController {
+ 
+     public static int selectedAccount;
+-    public final static int MAX_ACCOUNT_DEFAULT_COUNT = 3;
+-    public final static int MAX_ACCOUNT_COUNT = 4;
++    public final static int MAX_ACCOUNT_DEFAULT_COUNT = 100;
++    public final static int MAX_ACCOUNT_COUNT = 100;
+ 
+     private final Object sync = new Object();
+     private volatile boolean configLoaded;
+@@ -121,8 +121,16 @@ public class UserConfig extends BaseController {
+         return false;
+     }
+ 
++    public static int getAvailableAccount() {
++        final boolean[] activated = new boolean[MAX_ACCOUNT_COUNT];
++        for (int account = 0; account < activated.length; account++) {
++            activated[account] = getInstance(account).isClientActivated();
++        }
++        return org.telegram.margelet.MargeletRust.firstFreeAccount(activated);
++    }
++
+     public static int getMaxAccountCount() {
+-        return hasPremiumOnAccounts() ? 5 : 3;
++        return MAX_ACCOUNT_COUNT;
+     }
+ 
+     public int getNewMessageId() {
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/UserInfoActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/UserInfoActivity.java
+index 42e770a..f487cfc 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/UserInfoActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/UserInfoActivity.java
+@@ -471,23 +471,9 @@ public class UserInfoActivity extends UniversalFragment implements NotificationC
+     @Override
+     protected void onClick(UItem item, View view, int position, float x, float y) {
+         if (item.id == BUTTON_ADD_ACCOUNT) {
+-            int freeAccounts = 0;
+-            Integer availableAccount = null;
+-            for (int a = UserConfig.MAX_ACCOUNT_COUNT - 1; a >= 0; a--) {
+-                if (!UserConfig.getInstance(a).isClientActivated()) {
+-                    freeAccounts++;
+-                    if (availableAccount == null) {
+-                        availableAccount = a;
+-                    }
+-                }
+-            }
+-            if (!UserConfig.hasPremiumOnAccounts()) {
+-                freeAccounts -= (UserConfig.MAX_ACCOUNT_COUNT - UserConfig.MAX_ACCOUNT_DEFAULT_COUNT);
+-            }
+-            if (freeAccounts > 0 && availableAccount != null) {
++            final int availableAccount = UserConfig.getAvailableAccount();
++            if (availableAccount >= 0) {
+                 presentFragment(new LoginActivity(availableAccount));
+-            } else if (!UserConfig.hasPremiumOnAccounts()) {
+-                showDialog(new LimitReachedBottomSheet(this, getContext(), TYPE_ACCOUNTS, currentAccount, null));
+             }
+         } else if (item.instanceOf(SettingsActivity.AccountCell.Factory.class)) {
+             final int account = item.intValue;
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java
+index b0089fa..eff7569 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java
+@@ -124,24 +124,9 @@ public class LogoutActivity extends BaseFragment {
+         listView.setAdapter(listAdapter);
+         listView.setOnItemClickListener((view, position, x, y) -> {
+             if (position == addAccountRow) {
+-                int freeAccounts = 0;
+-                Integer availableAccount = null;
+-                for (int a = UserConfig.MAX_ACCOUNT_COUNT - 1; a >= 0; a--) {
+-                    if (!UserConfig.getInstance(a).isClientActivated()) {
+-                        freeAccounts++;
+-                        if (availableAccount == null) {
+-                            availableAccount = a;
+-                        }
+-                    }
+-                }
+-                if (!UserConfig.hasPremiumOnAccounts()) {
+-                    freeAccounts -= (UserConfig.MAX_ACCOUNT_COUNT - UserConfig.MAX_ACCOUNT_DEFAULT_COUNT);
+-                }
+-                if (freeAccounts > 0 && availableAccount != null) {
++                final int availableAccount = UserConfig.getAvailableAccount();
++                if (availableAccount >= 0) {
+                     presentFragment(new LoginActivity(availableAccount));
+-                } else if (!UserConfig.hasPremiumOnAccounts()) {
+-                    LimitReachedBottomSheet limitReachedBottomSheet = new LimitReachedBottomSheet(this, getContext(), TYPE_ACCOUNTS, currentAccount, null);
+-                    showDialog(limitReachedBottomSheet);
+                 }
+             } else if (position == passcodeRow) {
+                 presentFragment(PasscodeActivity.determineOpenFragment());
+
+diff --git a/TMessagesProj/jni/tgnet/Defines.h b/TMessagesProj/jni/tgnet/Defines.h
+index 36f86bb..18ff8bf 100644
+--- a/TMessagesProj/jni/tgnet/Defines.h
++++ b/TMessagesProj/jni/tgnet/Defines.h
+@@ -27,7 +27,7 @@
+ #define DOWNLOAD_CONNECTIONS_COUNT 8
+ #define UPLOAD_CONNECTIONS_COUNT 4
+ #define CONNECTION_BACKGROUND_KEEP_TIME 10000
+-#define MAX_ACCOUNT_COUNT 5
++#define MAX_ACCOUNT_COUNT 100
+ #define USE_DELEGATE_HOST_RESOLVE
+ 
+ #define USE_IPV4_ONLY 0
+
+diff --git a/TMessagesProj/jni/tgnet/ConnectionsManager.h b/TMessagesProj/jni/tgnet/ConnectionsManager.h
+index 2347770..f581ea6 100644
+--- a/TMessagesProj/jni/tgnet/ConnectionsManager.h
++++ b/TMessagesProj/jni/tgnet/ConnectionsManager.h
+@@ -43,6 +43,7 @@ public:
+     ~ConnectionsManager();
+ 
+     static ConnectionsManager &getInstance(int32_t instanceNum);
++    static void setDelegateFactory(ConnectiosManagerDelegate *(*factory)());
+     int64_t getCurrentTimeMillis();
+     int64_t getCurrentTimeMonotonicMillis();
+     int32_t getCurrentTime();
+
+diff --git a/TMessagesProj/jni/tgnet/ConnectionsManager.cpp b/TMessagesProj/jni/tgnet/ConnectionsManager.cpp
+index 0049402..bcce5af 100644
+--- a/TMessagesProj/jni/tgnet/ConnectionsManager.cpp
++++ b/TMessagesProj/jni/tgnet/ConnectionsManager.cpp
+@@ -19,6 +19,10 @@
+ #include <memory>
+ #include <string>
+ #include <cinttypes>
++#include <array>
++#include <cstdlib>
++#include <memory>
++#include <mutex>
+ #include "ConnectionsManager.h"
+ #include "DownloadRequestBudget.h"
+ #include "FileLog.h"
+@@ -136,24 +140,34 @@ ConnectionsManager::~ConnectionsManager() {
+     pthread_mutex_destroy(&mutex);
+ }
+ 
++namespace {
++std::mutex instancesMutex;
++std::array<std::unique_ptr<ConnectionsManager>, MAX_ACCOUNT_COUNT> instances;
++ConnectiosManagerDelegate *(*delegateFactory)() = nullptr;
++}
++
+ ConnectionsManager& ConnectionsManager::getInstance(int32_t instanceNum) {
+-    switch (instanceNum) {
+-        case 0:
+-            static ConnectionsManager instance0(0);
+-            return instance0;
+-        case 1:
+-            static ConnectionsManager instance1(1);
+-            return instance1;
+-        case 2:
+-            static ConnectionsManager instance2(2);
+-            return instance2;
+-        case 3:
+-            static ConnectionsManager instance3(3);
+-            return instance3;
+-        case 4:
+-        default:
+-            static ConnectionsManager instance4(4);
+-            return instance4;
++    if (instanceNum < 0 || instanceNum >= MAX_ACCOUNT_COUNT) {
++        std::abort();
++    }
++    std::lock_guard<std::mutex> guard(instancesMutex);
++    auto &instance = instances[instanceNum];
++    if (!instance) {
++        instance.reset(new ConnectionsManager(instanceNum));
++        if (delegateFactory) {
++            instance->setDelegate(delegateFactory());
++        }
++    }
++    return *instance;
++}
++
++void ConnectionsManager::setDelegateFactory(ConnectiosManagerDelegate *(*factory)()) {
++    std::lock_guard<std::mutex> guard(instancesMutex);
++    delegateFactory = factory;
++    for (auto &instance : instances) {
++        if (instance) {
++            instance->setDelegate(factory());
++        }
+     }
+ }
+ 
+
+diff --git a/TMessagesProj/jni/TgNetWrapper.cpp b/TMessagesProj/jni/TgNetWrapper.cpp
+index e8ba9f4..548e02f 100644
+--- a/TMessagesProj/jni/TgNetWrapper.cpp
++++ b/TMessagesProj/jni/TgNetWrapper.cpp
+@@ -517,9 +517,7 @@ void init(JNIEnv *env, jclass c, jint instanceNum, jint version, jint layer, jin
+ 
+ void setJava(JNIEnv *env, jclass c, jboolean useJavaByteBuffers) {
+     ConnectionsManager::useJavaVM(java, useJavaByteBuffers);
+-    for (int a = 0; a < MAX_ACCOUNT_COUNT; a++) {
+-        ConnectionsManager::getInstance(a).setDelegate(new Delegate());
+-    }
++    ConnectionsManager::setDelegateFactory([]() -> ConnectiosManagerDelegate * { return new Delegate(); });
+ }
+ 
+ static const char *ConnectionsManagerClassPathName = "org/telegram/tgnet/ConnectionsManager";
