@@ -19799,7 +19799,7 @@ index efa8e295..2fdd3340 100644
              Intent intent = new Intent(Intent.ACTION_VIEW);
              intent.setFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
-index 5405be7..5ddd945 100644
+index 5405be7..f8d7105 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
 @@ -214,6 +214,9 @@ public class ApplicationLoader extends Application {
@@ -19812,13 +19812,17 @@ index 5405be7..5ddd945 100644
                          ConnectionsManager.getInstance(a).checkConnection();
                          FileLoader.getInstance(a).onNetworkChanged(isSlow);
                      }
-@@ -246,8 +249,13 @@ public class ApplicationLoader extends Application {
+@@ -246,8 +249,16 @@ public class ApplicationLoader extends Application {
  
          SharedConfig.loadConfig();
          SharedPrefsHelper.init(applicationContext);
 -        for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) { //TODO improve account
+-            UserConfig.getInstance(a).loadConfig();
 +        for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
-             UserConfig.getInstance(a).loadConfig();
++            UserConfig config = UserConfig.getInstance(a);
++            if (a == 0 || config.getPreferences().contains("user")) {
++                config.loadConfig();
++            }
 +        }
 +        for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
 +            if (a != 0 && !UserConfig.getInstance(a).isClientActivated()) {
@@ -19827,7 +19831,7 @@ index 5405be7..5ddd945 100644
              MessagesController.getInstance(a);
              if (a == 0) {
                  SharedConfig.pushStringStatus = "__FIREBASE_GENERATING_SINCE_" + ConnectionsManager.getInstance(a).getCurrentTime() + "__";
-@@ -268,7 +276,10 @@ public class ApplicationLoader extends Application {
+@@ -268,7 +279,10 @@ public class ApplicationLoader extends Application {
          }
  
          MediaController.getInstance();
@@ -19839,7 +19843,7 @@ index 5405be7..5ddd945 100644
              ContactsController.getInstance(a).checkAppAccount();
              DownloadController.getInstance(a);
          }
-@@ -293,6 +304,13 @@ public class ApplicationLoader extends Application {
+@@ -293,6 +307,13 @@ public class ApplicationLoader extends Application {
          // AndroidUtilities must be initialized before FileLog
          final String helloWorld = AndroidUtilities.getHelloWorld();
  
@@ -19853,7 +19857,7 @@ index 5405be7..5ddd945 100644
          if (BuildVars.LOGS_ENABLED) {
              FileLog.d(helloWorld);
              FileLog.d("app start time = " + (startTime = SystemClock.elapsedRealtime()));
-@@ -354,6 +372,16 @@ public class ApplicationLoader extends Application {
+@@ -354,6 +375,16 @@ public class ApplicationLoader extends Application {
  
          LauncherIconController.tryFixLauncherIconIfNeeded();
          ProxyRotationController.init();
@@ -69160,7 +69164,7 @@ index 4a5efa19..b6cd53df 100644
  RELEASE_KEY_PASSWORD=android
  RELEASE_KEY_ALIAS=androidkey
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
-index de2413c..8550670 100644
+index de2413c..468ab85 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
 @@ -1683,6 +1683,12 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
@@ -69194,6 +69198,27 @@ index de2413c..8550670 100644
              if (forceDisableSafetyNet || TextUtils.isEmpty(BuildVars.SAFETYNET_KEY)) {
                  settings.allow_firebase = false;
              }
+@@ -3245,6 +3251,20 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
+                 }
+             }), ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagWithoutLogin | ConnectionsManager.RequestFlagTryDifferentDc | ConnectionsManager.RequestFlagEnableUnauthorized);
+             needShowProgress(reqId);
++            if (activityMode == MODE_LOGIN) {
++                AndroidUtilities.runOnUIThread(() -> {
++                    if (progressRequestId != reqId || currentViewNum != VIEW_PHONE_INPUT || !nextPressed) {
++                        return;
++                    }
++                    ConnectionsManager.getInstance(currentAccount).cancelRequest(reqId, true);
++                    nextPressed = false;
++                    needHideProgress(false);
++                    if (getParentActivity() != null) {
++                        needShowAlert(getString(R.string.RestorePasswordNoEmailTitle),
++                                getString(R.string.MargyOnlineErrorNetwork));
++                    }
++                }, 60_000);
++            }
+         }
+ 
+         private boolean numberFilled;
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java b/TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java
 index 0f79e44..8258d25 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java
