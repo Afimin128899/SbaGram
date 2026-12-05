@@ -96,11 +96,12 @@ jobs:
           } > telegram/local.properties
           trap 'rm -f "$keystore" telegram/local.properties' EXIT
           build_log="$RUNNER_TEMP/sbagram-gradle.log"
-          for attempt in 1 2 3; do
+          set -o pipefail
+          for attempt in 1 2 3 4 5; do
             if (cd telegram && bash ./gradlew --no-daemon :TMessagesProj_AppStandalone:assembleAfatStandalone) 2>&1 | tee "$build_log"; then
               break
             fi
-            if [[ "$attempt" -eq 3 ]] || ! grep -Fq 'status code 429' "$build_log"; then
+            if [[ "$attempt" -eq 5 ]] || ! grep -Fq 'status code 429' "$build_log"; then
               exit 1
             fi
             sleep "$((attempt * 30))"
