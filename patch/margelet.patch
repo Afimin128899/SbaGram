@@ -69160,7 +69160,7 @@ index 4a5efa19..b6cd53df 100644
  RELEASE_KEY_PASSWORD=android
  RELEASE_KEY_ALIAS=androidkey
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
-index de2413c..c0ace63 100644
+index de2413c..8550670 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
 @@ -1683,6 +1683,12 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
@@ -69185,15 +69185,7 @@ index de2413c..c0ace63 100644
                  TLRPC.TL_auth_sentCodeTypeFirebaseSms r = (TLRPC.TL_auth_sentCodeTypeFirebaseSms) res.type;
                  needShowProgress(0);
                  isRequestingFirebaseSms = true;
-@@ -2835,6 +2841,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
- 
-         @Override
-         public void onCancelPressed() {
-+            phoneLoginAttempt.cancel();
-             nextPressed = false;
-         }
- 
-@@ -3079,7 +3086,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
+@@ -3079,7 +3085,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
              TLRPC.TL_codeSettings settings = new TLRPC.TL_codeSettings();
              settings.allow_flashcall = simcardAvailable && allowCall && allowCancelCall && allowReadCallLog;
              settings.allow_missed_call = simcardAvailable && allowCall;
@@ -69202,44 +69194,6 @@ index de2413c..c0ace63 100644
              if (forceDisableSafetyNet || TextUtils.isEmpty(BuildVars.SAFETYNET_KEY)) {
                  settings.allow_firebase = false;
              }
-@@ -3179,7 +3186,11 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
-             phoneInputData.phoneNumber = "+" + codeField.getText() + " " + phoneField.getText();
-             phoneInputData.country = currentCountry;
-             phoneInputData.patterns = phoneFormatMap.get(codeField.getText().toString());
-+            final int attempt = phoneLoginAttempt.start();
-             int reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-+                if (!phoneLoginAttempt.finish(attempt)) {
-+                    return;
-+                }
-                 nextPressed = false;
-                 if (error == null) {
-                     if (response instanceof TLRPC.TL_auth_sentCodeSuccess) {
-@@ -3245,8 +3256,24 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
-                 }
-             }), ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagWithoutLogin | ConnectionsManager.RequestFlagTryDifferentDc | ConnectionsManager.RequestFlagEnableUnauthorized);
-             needShowProgress(reqId);
-+            if (activityMode == MODE_LOGIN) {
-+                AndroidUtilities.runOnUIThread(() -> {
-+                    if (progressRequestId != reqId || !phoneLoginAttempt.finish(attempt)) {
-+                        return;
-+                    }
-+                    onCancelPressed();
-+                    needHideProgress(true);
-+                    if (currentViewNum == VIEW_PHONE_INPUT && getParentActivity() != null) {
-+                        needShowAlert(getString(R.string.RestorePasswordNoEmailTitle),
-+                                getString(R.string.MargyOnlineErrorNetwork));
-+                    }
-+                }, phoneLoginAttempt.timeoutMillis());
-+            }
-         }
- 
-+        private final org.telegram.margelet.MargeletRust.LoginAttempt phoneLoginAttempt =
-+                new org.telegram.margelet.MargeletRust.LoginAttempt();
-+
-         private boolean numberFilled;
-         public void fillNumber() {
-             if (numberFilled || activityMode != MODE_LOGIN) {
-
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java b/TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java
 index 0f79e44..8258d25 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java

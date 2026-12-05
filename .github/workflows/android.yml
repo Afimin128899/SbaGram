@@ -88,7 +88,10 @@ jobs:
             printf 'MARGY_STORE_PASSWORD=%s\nMARGY_KEY_ALIAS=%s\nMARGY_KEY_PASSWORD=%s\n' \
               "$SBAGRAM_KEYSTORE_PASSWORD" "$SBAGRAM_KEY_ALIAS" "$SBAGRAM_KEY_PASSWORD"
             if [[ -n "$SBAGRAM_API_ID" && -n "$SBAGRAM_API_HASH" ]]; then
+              echo '::notice::Using SbaGram Telegram API credentials.'
               printf 'MARGY_APP_ID=%s\nMARGY_APP_HASH=%s\n' "$SBAGRAM_API_ID" "$SBAGRAM_API_HASH"
+            else
+              echo '::warning::Using Telegram public API credentials; account login may be restricted for this fork.'
             fi
           } > telegram/local.properties
           trap 'rm -f "$keystore" telegram/local.properties' EXIT
